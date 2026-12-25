@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>쏟아지는 AI 에이전트, 제품을 고르기 전에 정할 네 가지</title>
+<meta name="description" content="하네스 엔지니어링부터 개인 에이전트까지, 우리 회사 업무에 적용하는 방법. 제품을 고르기 전에, 네 가지를 먼저 정합니다.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="쏟아지는 AI 에이전트, 제품을 고르기 전에 정할 네 가지">
+<meta property="og:description" content="제품을 고르기 전에, 네 가지를 먼저 정합니다.">
+<link rel="canonical" href="https://gonsoomoon-ml.github.io/ai-agents-four-decisions/">
+<meta property="og:url" content="https://gonsoomoon-ml.github.io/ai-agents-four-decisions/">
+<meta property="og:image" content="https://gonsoomoon-ml.github.io/ai-agents-four-decisions/images/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="쏟아지는 AI 에이전트, 제품을 고르기 전에 정할 네 가지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="문곤수">
+<meta property="article:published_time" content="2026-12-25">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%233b3a98'/%3E%3Cpath d='M18 7 9 19v2h9v4h3v-4h2v-3h-2V7zm0 5v6h-4.500z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:NanumSquare;src:url(fonts/NanumSquareB.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light dark;
+  --bg:#fff;--ink:#16181d;--ink2:#555b69;--line:#dcdee4;--mark:#8b8ac9;--accent:#3b3a98;--pin:#3b3a98;--tint:#ececf8;--card:#f7f7f5;--card-ink:#16181d;--card-ink2:#4c5260;
+  --body:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;
+  --head:NanumSquare,var(--body)}
+@media (prefers-color-scheme:dark){:root{--bg:#15161b;--ink:#ebedf2;--ink2:#a7acb9;--line:#343843;--mark:#7271c4;--accent:#b9b8f6;--pin:#5150b8;--tint:#24244b}}
+*,::before{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 var(--body);word-break:keep-all;overflow-wrap:break-word}
+main{padding:clamp(40px,7vw,88px) 20px 96px}
+main>*{max-width:740px;margin:0 auto}
+main>p,main>ul,main>ol{margin-bottom:22px}
+
+h1,h2,h3{font-family:var(--head);font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(31px,5vw,46px);line-height:1.3;margin-bottom:18px}
+h1 span{display:inline-block;text-wrap:balance}
+h2{font-size:clamp(26px,3.6vw,34px);line-height:1.35;margin-top:112px;margin-bottom:20px;padding-top:22px;border-top:3px solid var(--ink)}
+h3{font-size:22px;line-height:1.4;margin-top:56px;margin-bottom:14px}
+.sub{font-size:clamp(18px,2.4vw,21px);line-height:1.6;color:var(--ink2);margin-bottom:40px!important}
+.sub:has(+.by){margin-bottom:14px!important}
+.by{font-size:15px;line-height:1.7;color:var(--ink2);margin-bottom:40px!important}
+.lead{font-size:clamp(19px,2.4vw,21px);line-height:1.7;font-weight:600;margin-bottom:32px!important}
+.intro,.answer{font-size:18px}
+.answer{margin-top:40px}
+.answer>strong:first-child{display:block;text-wrap:balance;font:700 clamp(21px,3vw,26px)/1.5 var(--head);letter-spacing:-.02em;margin-bottom:10px}
+
+/* the numbers of the four problems look like the pins in the pictures */
+.num{display:grid;grid-template-columns:auto 1fr;column-gap:14px}
+.pin,.four>li::before{display:grid;place-items:center;border-radius:50%;background:var(--pin);color:#fff;font-family:var(--head);font-weight:700;letter-spacing:0}
+.pin{width:1.35em;height:1.35em;line-height:1;padding-top:.1em}
+.pin i{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.four{list-style:none;padding:0;counter-reset:n}
+.four>li{counter-increment:n;position:relative;padding-left:52px;margin-bottom:22px}
+.four>li::before{content:counter(n);position:absolute;left:0;top:1px;width:34px;height:34px;font-size:18px;line-height:1;padding-top:2px}
+.four strong{display:block;font-size:18px}
+
+ul,ol{padding-left:24px}
+li{margin-bottom:10px;padding-left:4px}
+li::marker{color:var(--accent);font-weight:700}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:1px;text-underline-offset:.22em}
+a:hover{color:var(--accent);text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+.cite{color:var(--ink2)}
+blockquote{padding:24px 28px;margin-top:40px!important;background:var(--tint);border-radius:16px}
+blockquote p{margin:0}
+.up{margin-top:48px!important;font-size:15px;text-align:right}
+
+nav{padding-top:12px}
+nav h2{font-size:22px;border:0;padding:0;margin:40px 0 10px}
+nav ul{list-style:none;padding:0;margin:0;columns:2;column-gap:32px}
+nav li{padding:0;margin:0;break-inside:avoid;border-top:1px solid var(--line)}
+nav a{display:block;padding:11px 0;text-decoration:none;font-size:16px;line-height:1.5}
+
+figure{margin-top:32px!important;margin-bottom:40px!important}
+figcaption{font-size:14.5px;line-height:1.7;color:var(--ink2)}
+figcaption b{color:var(--ink)}
+.fig{max-width:1080px;background:var(--card);border-radius:20px;overflow:hidden}
+.fig a:has(img){display:block;cursor:zoom-in}
+.fig img{display:block;width:100%;height:auto}
+.fig figcaption{padding:0 5.2% 26px;color:var(--card-ink2)}
+.fig b{color:var(--card-ink)}
+.fig figcaption a{color:inherit;text-decoration-color:#8b8ac9}
+.tap{display:none}
+
+.wide{max-width:1080px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.65;border-top:2px solid var(--ink)}
+th,td{padding:13px 20px 13px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);font-weight:400}
+thead th{font-size:14px;font-weight:700;vertical-align:bottom}
+th:last-child,td:last-child{padding-right:0}
+.s{white-space:nowrap}
+.firms tbody th{font-weight:700}
+.tbl figcaption{padding-top:14px}
+
+.refs{font-size:14.5px;line-height:1.7;padding-left:36px}
+.refs li{margin-bottom:8px;border-radius:4px}
+.refs li:target{background:var(--tint);box-shadow:0 0 0 6px var(--tint)}
+.refs li::marker{font-weight:400;color:var(--ink2)}
+
+@media (max-width:1120px){.fig{border-radius:16px}}
+@media screen and (max-width:700px){
+  body{font-size:16px;line-height:1.75}
+  .intro,.answer,.four strong{font-size:17px}
+  h2{margin-top:84px}
+  h3{font-size:20px;margin-top:48px}
+  nav ul{columns:1}
+  .fig{margin-left:-20px;margin-right:-20px;border-radius:0}
+  .fig figcaption{padding:4px 20px 22px}
+  .tap{display:block;margin-top:6px}
+  blockquote{padding:20px 22px}
+  .four>li{padding-left:46px}
+  /* a table becomes one block per row, each cell with its column name */
+  thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  table,tbody,tr,tbody th{display:block}
+  tr{padding:16px 0;border-bottom:1px solid var(--line)}
+  .s{white-space:normal}
+  tbody th{font-size:16px;font-weight:700;padding:0 0 6px;border:0}
+  td{display:flow-root;padding:4px 0 4px 124px;border:0}
+  td::before{content:attr(data-l);float:left;width:114px;margin-left:-124px;color:var(--ink2);font-size:14px}
+}
+@media print{main{padding:0}body{font-size:11pt}table,figcaption,.refs{font-size:9pt}th,td{padding:8px 10px 8px 0}h2{margin-top:48px}h2,h3{break-after:avoid}figure,tr,blockquote{break-inside:avoid}.up,.tap{display:none}}
+</style>
+</head>
+<body>
+<main>
+<h1><span>쏟아지는 AI 에이전트,</span> <span>제품을 고르기&nbsp;전에 정할 네&nbsp;가지</span></h1>
+<p class="sub">하네스 엔지니어링부터 개인 에이전트까지, 우리 회사 업무에 적용하는 방법</p>
+<p class="by">문곤수, 2026년 12월&nbsp;25일. 개인 의견이며, 소속 회사의 공식 입장이 아닙니다.</p>
+<p class=intro>올해 7개 회사가 내놓은 AI 에이전트 제품은 이 글에 정리한 것만 24개입니다. 다 따라가기 어렵고, 우리 회사 업무에 어떻게 적용할지는 더 알기 어렵습니다. 국내 중소기업 조사에서도 AI 도입을 검토할 때 가장 큰 어려움은 회사 업무에 맞는 활용 사례가 부족하다는 점이었습니다(<a class="cite" href="https://biz.sbs.co.kr/article/20000343662">메인비즈협회 조사</a>&nbsp;<a class="cite" href="#ref-1">[1]</a>). 이미 AI를 쓰는 곳도 다르지 않습니다. 70여 개국 직원 2만 1,500명에게 물은 조사에서 95%가 업무에 AI를 쓴다고 했지만, 업무 절차가 AI에 맞게 다시 설계됐다고 답한 사람은 35%였습니다(<a class="cite" href="https://www.ey.com/en_gl/newsroom/2026/12/ey-study-finds-ai-is-everywhere-but-value-is-lost-where-work-hasnt-been-redesigned">EY 조사</a>&nbsp;<a class="cite" href="#ref-2">[2]</a>).</p>
+<p class=intro>이 글은 같은 고민을 하는 분들을 위해 썼습니다. 새 기술이 무엇이고, 어떻게 동작하고, 업무에 어떻게 적용하는지를 문제별로 설명합니다. 주로 "매출 보고서 만들기"라는 업무를 예로 듭니다.</p>
+<p class=answer><strong>제품을 고르기&nbsp;전에, 네&nbsp;가지를 먼저 정합니다.</strong> AI 에이전트는 목표를 주면 스스로 도구를 써서 일을 끝내는 AI입니다. 일을 맡기려면 그 일을 할 권한도 함께 줘야 합니다. 이 글에서는 이것을 위임이라고 부릅니다. 제품은 계속 바뀌어도 회사가 풀어야 할 문제는 네&nbsp;가지로 모입니다.</p>
+<ol class=four role=list>
+<li><strong>완성된 에이전트를 쓸까, 우리 에이전트를 만들까?</strong> 회사가 도입해 직원에게 제공하는 완성된 에이전트(업무용 에이전트)를 먼저 써 봅니다. 우리 업무에 맞추기 어려우면 기술 회사가 대신 운영하는 실행 환경(관리형 하네스)에서 만들고, 세밀하게 통제해야 할 때만 모두 직접 만듭니다.</li>
+<li><strong>사내 에이전트는 누가 책임지고, 언제 중지할까?</strong> 회사가 만들거나 도입한 에이전트를 등록하고, 책임자와 중지 기준을 정합니다(에이전트 거버넌스).</li>
+<li><strong>외부 에이전트의 접근을 어디까지 허용할까?</strong> 고객 대신 주문하거나 직원 대신 메일을 정리하는 개인 에이전트가 우리 시스템에서 볼 수 있는 정보와 할 수 있는 일을 정합니다(액세스 정책).</li>
+<li><strong>우리 회사의 데이터와 지식을 에이전트에 어떻게 제공할까?</strong> 에이전트를 움직이는 연료는 우리 회사만 가진 데이터와 지식입니다. 에이전트가 읽을 수 있게 정리해 사내 에이전트에 연결하고, 고객이 쓰는 외부 에이전트에는 허용한 정보만 제공합니다(MCP, 스킬).</li>
+</ol>
+<p class=intro>가장 급한 것은 3번입니다. 고객이나 직원이 개인 에이전트를 언제부터 쓸지는 회사가 정할 수 없기 때문입니다. 첫걸음은 우리 웹사이트의 봇(자동 접속 프로그램) 차단 규칙과 이용약관을 확인하는 것입니다.</p>
+<nav aria-labelledby="목차"><h2 id="목차">목차</h2>
+<ul><li><a href="#한눈에-보기">한눈에 보기</a></li>
+<li><a href="#하네스-엔지니어링의-범위-확장">하네스 엔지니어링의 범위 확장</a></li>
+<li><a href="#1-업무용-에이전트와-관리형-하네스">1. 업무용 에이전트와 관리형 하네스</a></li>
+<li><a href="#2-에이전트-거버넌스">2. 에이전트 거버넌스</a></li>
+<li><a href="#3-외부-에이전트-액세스-정책">3. 외부 에이전트 액세스 정책</a></li>
+<li><a href="#4-회사의-데이터와-지식-연결">4. 회사의 데이터와 지식 연결</a></li>
+<li><a href="#5-실행-우선순위">5. 실행 우선순위</a></li>
+<li><a href="#마치며">마치며</a></li>
+<li><a href="#참고-문헌">참고 문헌</a></li>
+</ul></nav>
+<h2 id="한눈에-보기">한눈에 보기</h2>
+<p>그림&nbsp;1은 네&nbsp;가지 문제가 어디에서 생기는지 보여 줍니다. 1번과 2번은 사내 에이전트, 3번은 외부 에이전트, 4번은 에이전트에 제공할 데이터와 지식에 관한 문제입니다.</p>
+<figure class="fig" id="그림-1"><a href="images/fig01-four-decisions.png"><img src="images/fig01-four-decisions.png" width="1920" height="1080" loading="lazy" decoding="async" alt="&#x27;우리 회사&#x27; 건물이 있는 부지에 사내 에이전트를 뜻하는 차 세 대가 있다. 회색 한 대는 기술 회사의 완성된 제품이고, 남색 두 대는 우리가 만든 에이전트다. 데이터와 지식을 뜻하는 노란 연료가 관을 따라 차로 흐른다. 빨간 차단기 밖 도로에는 외부 에이전트를 뜻하는 흰 차 두 대와 고객, 직원이 있다. 차단기를 지난 흰 차 한 대에는 허용한 정보만 제공한다. 질문은 네 개다. 1장 완성된 에이전트를 쓸까, 우리 에이전트를 만들까. 2장 누가 책임지고, 언제 중지할까. 3장 접근을 어디까지 허용할까. 4장 우리 데이터와 지식을 어떻게 제공할까. 3장에 &#x27;가장 먼저&#x27;라고 적혀 있다."></a>
+<figcaption><b>그림 1.</b> 제품을 고르기&nbsp;전에 정할 네&nbsp;가지. 차 한 대는 에이전트 하나를 뜻합니다. 이 글의 그림에서 남색은 우리 회사가 정하거나 가진 것, 노란색은 회사의 데이터와 지식, 빨간색은 멈추거나 막는 곳을 나타냅니다. 회색 차는 기술 회사의 완성된 제품이고, 흰색 차는 외부 에이전트입니다.<span class="tap"> 그림을 누르면 크게 볼 수 있습니다.</span></figcaption></figure>
+<p>표&nbsp;1은 매출 보고서라는 일 하나를 에이전트에 위임할 때 차례로 만나는 문제와 해결 방법입니다. 지금 우리 회사가 만난 문제를 찾아 그 장부터 읽어도 됩니다. 각 장은 왜 문제인지, 해결 방법이 무엇이고 어떻게 동작하는지, 업무에 어떻게 적용하는지, 무엇이 과제로 남는지를 차례로 설명합니다. <a href="#5-실행-우선순위">5장</a>은 무엇부터 시작할지 다룹니다.</p>
+<p>제가 직접 만들어 본 경험은 바로 다음 절과 <a href="#1-업무용-에이전트와-관리형-하네스">1장</a>에 적었고, 나머지는 공개된 기업 사례와 제품 문서, 조사 결과를 정리한 것입니다. 본문에서 괄호 안에 적은 이름과 번호는 출처이고, 번호는 글 끝 참고 문헌의 번호입니다.</p>
+<figure class="tbl wide" id="표-1"><div class="scroll"><table role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">매출 보고서 업무에서 생기는 문제</th><th role="columnheader" scope="col">해결 방법</th><th role="columnheader" scope="col">이렇게 적용합니다</th><th class="s" role="columnheader" scope="col">설명하는 장</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">매주 같은 보고서를 만드느라 시간이 많이 든다</th><td role="cell" data-l="해결 방법"><strong>업무용 에이전트:</strong> 회사가 도입해 직원에게 제공하는 완성된 에이전트</td><td role="cell" data-l="이렇게 적용합니다">매주 월요일 아침에 초안을 만들도록 예약한다</td><td class="s" role="cell" data-l="설명하는 장"><a href="#1-업무용-에이전트와-관리형-하네스">1장</a></td></tr>
+<tr role="row"><th role="rowheader" scope="row">에이전트를 사내 시스템 안에서 써야 하는데, 완성된 제품으로는 맞추기 어렵다</th><td role="cell" data-l="해결 방법"><strong>관리형 하네스:</strong> 기술 회사가 대신 운영하는 에이전트 실행 환경</td><td role="cell" data-l="이렇게 적용합니다">매출 데이터와 보고서 지침을 연결해 우리 에이전트를 만든다</td><td class="s" role="cell" data-l="설명하는 장"><a href="#1-업무용-에이전트와-관리형-하네스">1장</a></td></tr>
+<tr role="row"><th role="rowheader" scope="row">부서마다 에이전트를 만들어, 틀려도 누가 책임지는지 모른다</th><td role="cell" data-l="해결 방법"><strong>에이전트 거버넌스:</strong> 에이전트가 해도 되는 일을 정하고 지키게 하는 체계</td><td role="cell" data-l="이렇게 적용합니다">책임자를 정하고, 합계가 매출 시스템과 다르면 중지한다</td><td class="s" role="cell" data-l="설명하는 장"><a href="#2-에이전트-거버넌스">2장</a></td></tr>
+<tr role="row"><th role="rowheader" scope="row">직원이 자기 개인 에이전트에 매출 자료를 올린다</th><td role="cell" data-l="해결 방법"><strong>액세스 정책:</strong> 고객이나 직원의 개인 에이전트가 볼 수 있는 정보와 할 수 있는 일을 정한 규칙</td><td role="cell" data-l="이렇게 적용합니다">올리면 안 되는 자료를 정하고, 대신 쓸 업무용 에이전트를 알려 준다</td><td class="s" role="cell" data-l="설명하는 장"><a href="#3-외부-에이전트-액세스-정책">3장</a></td></tr>
+<tr role="row"><th role="rowheader" scope="row">반품을 빼고 계산하는지 같은 회사 기준을 에이전트가 모른다</th><td role="cell" data-l="해결 방법"><strong>스킬과 MCP:</strong> 업무 지식을 담은 문서(스킬)와 회사 데이터를 에이전트에 연결하는 표준(MCP)</td><td role="cell" data-l="이렇게 적용합니다">계산 기준을 문서로 쓰고, 매출 데이터를 읽기 전용으로 연결한다</td><td class="s" role="cell" data-l="설명하는 장"><a href="#4-회사의-데이터와-지식-연결">4장</a></td></tr>
+<tr role="row"><th role="rowheader" scope="row">지난 매출은 옛 프로그램에, 거래처 주문은 거래처 웹사이트에 있어 에이전트를 연결하기 어렵다</th><td role="cell" data-l="해결 방법"><strong>컴퓨터 사용 에이전트:</strong> 사람처럼 화면을 보고 일하는 AI</td><td role="cell" data-l="이렇게 적용합니다">에이전트가 화면을 보고 필요한 숫자를 찾아 옮긴다</td><td class="s" role="cell" data-l="설명하는 장"><a href="#4-회사의-데이터와-지식-연결">4장</a></td></tr>
+</tbody></table></div>
+<figcaption><b>표 1.</b> 매출 보고서 업무에서 만나는 문제와 해결 방법. 문제와 적용 방법은 이해를 돕기 위한 예시입니다. 기술 설명은 <a class="cite" href="https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent">업무용 에이전트</a>&nbsp;<a class="cite" href="#ref-3">[3]</a>, <a class="cite" href="https://platform.claude.com/docs/en/managed-agents/overview">관리형 하네스</a>&nbsp;<a class="cite" href="#ref-4">[4]</a>, <a class="cite" href="https://learn.microsoft.com/en-us/microsoft-agent-365/overview">거버넌스</a>&nbsp;<a class="cite" href="#ref-5">[5]</a>, <a class="cite" href="https://openai.com/index/introducing-dots/">개인 에이전트</a>&nbsp;<a class="cite" href="#ref-6">[6]</a>, <a class="cite" href="https://agentskills.io/home">스킬</a>&nbsp;<a class="cite" href="#ref-7">[7]</a>, <a class="cite" href="https://modelcontextprotocol.io/docs/getting-started/intro">MCP</a>&nbsp;<a class="cite" href="#ref-8">[8]</a>, <a class="cite" href="https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-workspaces-ai/">컴퓨터 사용</a>&nbsp;<a class="cite" href="#ref-9">[9]</a> 공식 페이지에서 확인했습니다(2026년 12월 22~23일).</figcaption></figure>
+<p class="up"><a href="#목차">목차로 돌아가기</a></p>
+<h2 id="하네스-엔지니어링의-범위-확장">하네스 엔지니어링의 범위 확장</h2>
+<p class="lead">관리할 대상이 에이전트 하나에서 사내 에이전트 전체와 외부 에이전트로 넓어졌습니다.</p>
+<p>저는 2025년에 동료들과 Deep Insight라는 에이전트를 만들었습니다(<a class="cite" href="https://aws.amazon.com/blogs/machine-learning/harness-engineering-in-practice-moving-deep-insight-from-development-to-production/">AWS 블로그</a>&nbsp;<a class="cite" href="#ref-10">[10]</a>). 매출 같은 데이터를 올리고 질문하면 분석 코드를 짜고, 차트를 그리고, 보고서를 써 주는 에이전트입니다. 초기 버전은 요청이 하나일 때 잘 동작했습니다. 그런데 요청이 동시에 들어오자 하나만 성공하고 나머지는 실패했습니다. 원인은 AI 모델이 아니었습니다. AI가 판단하는 일과 코드를 실행하는 일이 한 서버의 자원을 함께 쓰다가 부족해진 것입니다. 그래서 운영용 버전에서는 두 일을 분리하고, 분석 코드는 샌드박스(sandbox)에서만 실행하게 했습니다. 샌드박스는 다른 시스템과 격리된 실행 공간입니다. 저희는 샌드박스를 컨테이너(프로그램과 실행에 필요한 것을 한데 담은 단위)로 만들어 AWS Fargate에서 실행했습니다. AWS Fargate는 서버를 직접 관리하지 않고 컨테이너를 실행하는 서비스입니다. 요청마다 샌드박스를 하나씩 따로 열어, 동시에 들어온 요청이 서로 자원을 빼앗지 않게 했습니다.</p>
+<p>에이전트가 일할 환경을 설계해 이런 문제를 막는 일이 하네스 엔지니어링(harness engineering)입니다. 하네스(harness)에는 에이전트가 쓸 도구와 권한, AI에게 보여 줄 정보의 범위, 코드를 실행하는 샌드박스, 실행 기록을 남기고 살피는 장치가 들어갑니다. 자동차에 비유하면 AI 모델은 엔진이고, 하네스는 핸들, 브레이크, 계기판입니다. 회사의 데이터와 지식은 연료입니다.</p>
+<h3 id="2026년에-달라진-세-가지">2026년에 달라진 세 가지</h3>
+<p>2025년에는 에이전트 하나를 위해 하네스를 직접 만드는 일이 많았습니다. 2026년에는 세&nbsp;가지가 달라졌습니다.</p>
+<ol>
+<li><strong>하네스를 서비스로 이용할 수 있게 됐습니다.</strong> 기술 회사가 하네스를 운영하고 우리는 설정만 하는 관리형 하네스(managed harness)가 나왔습니다. 회사가 도입하면 직원이 바로 쓸 수 있는 업무용 에이전트도 나왔습니다.</li>
+<li><strong>관리할 에이전트가 많아졌습니다.</strong> 만들기가 쉬워지면서 개발팀이 아닌 부서도 에이전트를 만들기 시작했습니다. 회사가 만들거나 도입한 에이전트를 이 글에서는 사내 에이전트라고 부릅니다.</li>
+<li><strong>외부 에이전트가 우리 시스템을 이용하기 시작했습니다.</strong> 고객이 쓰는 개인 에이전트는 고객 대신 온라인 쇼핑몰에서 상품을 찾고, 가격을 비교하고, 주문합니다(<a class="cite" href="https://biz.heraldcorp.com/article/10961155">헤럴드경제</a>&nbsp;<a class="cite" href="#ref-11">[11]</a>). 직원이 개인 에이전트로 회사 업무를 처리하기도 합니다. 이렇게 회사가 만들거나 도입하지 않은 에이전트를 이 글에서는 외부 에이전트라고 부릅니다.</li>
+</ol>
+<p>자동차로 말하면 그림&nbsp;2처럼, 차 한 대를 잘 모는 일에서 회사 차 전체(사내 에이전트)를 관리하고 방문 차량(외부 에이전트)의 출입 규칙을 정하는 일로 넓어졌습니다.</p>
+<figure class="fig" id="그림-2"><a href="images/fig02-2025-and-2026.png"><img src="images/fig02-2025-and-2026.png" width="1920" height="1080" loading="lazy" decoding="async" alt="2025년에는 점선으로 그린 &#x27;관리할 범위&#x27; 안에 직접 만든 차 한 대만 있다. 2026년에는 &#x27;관리할 범위&#x27;가 넓어져 회사 안의 사내 에이전트 여섯 대와 차단기 밖의 외부 에이전트 세 대가 들어간다."></a>
+<figcaption><b>그림 2.</b> 2025년과 2026년에 관리할 대상. 차의 수는 이해를 돕기 위한 예시입니다.</figcaption></figure>
+<h3 id="7개-회사가-내놓은-기술">7개 회사가 내놓은 기술</h3>
+<p>표&nbsp;2는 7개 회사의 제품을 기술별로 정리한 것입니다. 제품 이름은 외울 필요 없이 필요할 때 찾아보면 됩니다. 왼쪽 세 열은 회사가 도입을 결정하는 제품이고, 맨 오른쪽 열은 주로 고객과 직원이 개인적으로 선택하는 제품입니다. 회사가 선택하지 않은 에이전트에도 대비해야 한다는 점이 2025년과 가장 다릅니다. 스킬과 MCP는 여러 회사가 함께 쓰는 공개 표준이라 이 표에서 뺐습니다.</p>
+<figure class="tbl wide firms" id="표-2"><div class="scroll"><table role="table"><thead role="rowgroup"><tr role="row"><th class="s" role="columnheader" scope="col">회사</th><th role="columnheader" scope="col">업무용 에이전트</th><th role="columnheader" scope="col">관리형 하네스</th><th role="columnheader" scope="col">에이전트 거버넌스</th><th role="columnheader" scope="col">컴퓨터 사용 에이전트</th><th role="columnheader" scope="col">개인 에이전트</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th class="s" role="rowheader" scope="row">Anthropic</th><td role="cell" data-l="업무용 에이전트"><a href="https://claude.com/resources/articles/cowork-for-enterprise">Claude Cowork</a> (4월)</td><td role="cell" data-l="관리형 하네스"><a href="https://platform.claude.com/docs/en/managed-agents/overview">Claude Managed Agents</a> (<a href="https://platform.claude.com/docs/en/release-notes/overview">시험판, 4월</a>)</td><td role="cell" data-l="에이전트 거버넌스"><a href="https://platform.claude.com/docs/en/manage-claude/compliance-api">Compliance API</a> (활동 기록)</td><td role="cell" data-l="컴퓨터 사용 에이전트"><a href="https://claude.com/changelog/computer-use-beta-team-enterprise">Claude computer use</a> (시험판, 11월)</td><td role="cell" data-l="개인 에이전트"><a href="https://claude.com/changelog/claude-duet-out-of-research-preview">Claude Duet</a> (12월)</td></tr>
+<tr role="row"><th class="s" role="rowheader" scope="row">AWS</th><td role="cell" data-l="업무용 에이전트"><a href="https://aws.amazon.com/quick/enterprise/">AWS Quick</a> (2025년 10월)</td><td role="cell" data-l="관리형 하네스"><a href="https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-agentcore-harness-is-now-generally-available-go-from-idea-to-production-grade-agent-in-minutes/">AgentCore harness</a> (6월)</td><td role="cell" data-l="에이전트 거버넌스"><a href="https://aws.amazon.com/about-aws/whats-new/2026/08/aws-agent-registry-generally-available">AWS Agent Registry</a> (8월)</td><td role="cell" data-l="컴퓨터 사용 에이전트"><a href="https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-workspaces-ai/">WorkSpaces for AI agents</a> (6월)</td><td role="cell" data-l="개인 에이전트">–</td></tr>
+<tr role="row"><th class="s" role="rowheader" scope="row">Google</th><td role="cell" data-l="업무용 에이전트"><a href="https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent">Gemini agent</a> (기업용, 12월)</td><td role="cell" data-l="관리형 하네스"><a href="https://blog.google/innovation-and-ai/technology/developers-tools/managed-agents-gemini-api">Gemini API Managed Agents</a> (시험판, 5월)</td><td role="cell" data-l="에이전트 거버넌스"><a href="https://cloud.google.com/blog/products/ai-machine-learning/whats-new-in-gemini-enterprise-agent-platform">Agent Registry, Agent Identity</a> (<a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes">6월</a>)</td><td role="cell" data-l="컴퓨터 사용 에이전트"><a href="https://blog.google/innovation-and-ai/products/gemini-app/computer-use-mac/">Gemini computer use</a> (Mac, 11월)</td><td role="cell" data-l="개인 에이전트"><a href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/">Gemini agent</a> (개인용, 12월)</td></tr>
+<tr role="row"><th class="s" role="rowheader" scope="row">Meta</th><td role="cell" data-l="업무용 에이전트">–</td><td role="cell" data-l="관리형 하네스">–</td><td role="cell" data-l="에이전트 거버넌스">–</td><td role="cell" data-l="컴퓨터 사용 에이전트">–</td><td role="cell" data-l="개인 에이전트"><a href="https://techcrunch.com/2026/09/08/meta-debuts-its-muse-ai-agent-will-consumers-trust-it/">Muse</a> (9월)</td></tr>
+<tr role="row"><th class="s" role="rowheader" scope="row">Microsoft</th><td role="cell" data-l="업무용 에이전트"><a href="https://www.microsoft.com/en-us/copilot/blog/2026/06/16/copilot-cowork-is-now-generally-available/">Copilot Cowork</a> (6월), <a href="https://blogs.microsoft.com/blog/2026/09/25/introducing-the-new-copilot-with-home-code-and-autopilot/">Autopilot</a> (시험판, 9월)</td><td role="cell" data-l="관리형 하네스"><a href="https://devblogs.microsoft.com/foundry/whats-new-in-foundry-agent-service-at-ignite-2026/">Copilot harness</a> (시험판, 11월)</td><td role="cell" data-l="에이전트 거버넌스"><a href="https://learn.microsoft.com/en-us/microsoft-agent-365/overview">Agent 365</a> (<a href="https://www.microsoft.com/en-us/security/blog/2026/05/01/microsoft-agent-365-now-generally-available-expands-capabilities-and-integrations/">5월</a>)</td><td role="cell" data-l="컴퓨터 사용 에이전트"><a href="https://learn.microsoft.com/en-us/windows-365/agents/whats-new">Windows 365 for Agents</a> (6월)</td><td role="cell" data-l="개인 에이전트">–</td></tr>
+<tr role="row"><th class="s" role="rowheader" scope="row">OpenAI</th><td role="cell" data-l="업무용 에이전트"><a href="https://openai.com/index/chatgpt-for-your-most-ambitious-work/">ChatGPT Work</a> (7월)</td><td role="cell" data-l="관리형 하네스"><a href="https://developers.openai.com/api/docs/guides/agents-api/overview">Agents API</a> (<a href="https://developers.openai.com/api/docs/changelog">시험판, 9월</a>)</td><td role="cell" data-l="에이전트 거버넌스"><a href="https://openai.com/index/introducing-openai-frontier/">Frontier</a> (2월)</td><td role="cell" data-l="컴퓨터 사용 에이전트"><a href="https://openai.com/index/meet-skydive/">Skydive</a> (12월)</td><td role="cell" data-l="개인 에이전트"><a href="https://openai.com/index/introducing-dots/">Dots</a> (9월)</td></tr>
+<tr role="row"><th class="s" role="rowheader" scope="row">Pickle</th><td role="cell" data-l="업무용 에이전트">–</td><td role="cell" data-l="관리형 하네스">–</td><td role="cell" data-l="에이전트 거버넌스">–</td><td role="cell" data-l="컴퓨터 사용 에이전트">–</td><td role="cell" data-l="개인 에이전트"><a href="https://sierra.ai/blog/pickle-joins-poppy">Pickle</a> (시험판, 10월)</td></tr>
+</tbody></table></div>
+<figcaption><b>표 2.</b> 7개 회사의 에이전트 제품과 나온 달(2026년 12월 22~24일 확인). 연도를 적지 않은 달은 모두 2026년입니다. 회사는 영문 이름의 알파벳순으로 적었습니다. '시험판'은 beta나 preview로 제공한다는 뜻이고, 공식 발표가 없는 칸은 '–'로 표시했습니다.</figcaption></figure>
+<p>제품이 나온 달을 그림&nbsp;3처럼 놓아 보면 변화의 순서가 보입니다. 에이전트를 관리하는 제품 4개는 모두 8월까지 나왔고, 지금의 개인 에이전트 5개는 모두 9월 이후에 나왔습니다. 관리 제품이 먼저 나왔고, 관리해야 할 개인 에이전트가 그 뒤에 늘고 있습니다.</p>
+<figure class="fig" id="그림-3"><a href="images/fig03-release-months.png"><img src="images/fig03-release-months.png" width="1920" height="1080" loading="lazy" decoding="async" alt="제품 24개를 종류와 나온 달로 놓은 점 그림. 업무용 에이전트는 4월, 6월, 7월, 9월, 12월에 하나씩, 관리형 하네스는 4월, 5월, 6월, 9월, 11월에 하나씩 나왔다. 에이전트 거버넌스는 2월, 5월, 6월, 8월에 하나씩 나와 4개 모두 8월까지 나왔다. 컴퓨터 사용 에이전트는 6월에 두 개, 11월에 두 개, 12월에 한 개 나왔다. 개인 에이전트는 9월에 두 개, 10월에 한 개, 12월에 두 개로 5개 모두 9월부터 나왔다. 1~8월에 12개, 9~12월에 12개다."></a>
+<figcaption><b>그림 3.</b> 제품 24개가 나온 달(2026년). 점 하나가 제품 하나이고, 제품마다 나온 달은 표&nbsp;2에 적었습니다. 정식으로 공개된 달을 기준으로 하고, 정식이 아직 없으면 시험판이 나온 달로 놓았습니다. 그보다 먼저 일부 고객에게 시험판을 낸 제품도 있습니다. 예를 들어 <a class="cite" href="https://claude.com/resources/articles/dispatch-and-computer-use">Anthropic(Claude computer use)</a>&nbsp;<a class="cite" href="#ref-12">[12]</a>은 3월에 개인 요금제용으로, <a class="cite" href="https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/">Google(Gemini Spark)</a>&nbsp;<a class="cite" href="#ref-13">[13]</a>과 <a class="cite" href="https://www.digitalapplied.com/blog/microsoft-scout-personal-ai-agent-build-2026-analysis">Microsoft(Scout, 지금의 Autopilot)</a>&nbsp;<a class="cite" href="#ref-14">[14]</a>는 5~6월에 냈습니다. Claude computer use는 기업용 시험판이 나온 11월에 놓았습니다. 2025년에 나온 AWS Quick과, 표&nbsp;2에 나온 달을 적지 않은 Compliance API는 뺐습니다.</figcaption></figure>
+<h3 id="경영진이-정할-일">경영진이 정할 일</h3>
+<p>에이전트를 만드는 일은 쉬워졌습니다. 이제 더 어려운 일은 어디까지 위임하고 누가 책임질지 정하는 것입니다.</p>
+<p>이미 대응을 시작한 기업도 있습니다. 국내 한 통신사는 사내 에이전트를 심사해 등록하고, 이상이 있으면 사람이 중지하며, 영향이 큰 에이전트는 팀장이나 임원이 감독하게 합니다(<a class="cite" href="https://www.newscj.com/news/articleView.html?idxno=3443619">SK텔레콤</a>&nbsp;<a class="cite" href="#ref-15">[15]</a>). 국내 한 온라인 쇼핑몰은 승인한 외부 에이전트에만 접근을 허용하고, 결제는 고객이 직접 하게 합니다(<a class="cite" href="https://www.viva100.com/article/20261203501085">G마켓</a>&nbsp;<a class="cite" href="#ref-16">[16]</a>).</p>
+<p>어느 에이전트에 어떤 일을 위임할지, 외부 에이전트의 접근을 어디까지 허용할지는 개발팀이 혼자 정하기 어렵습니다. 그래서 하네스는 이제 경영진이 함께 결정할 일이 됐습니다.</p>
+<p class="up"><a href="#목차">목차로 돌아가기</a></p>
+<h2 class="num" id="1-업무용-에이전트와-관리형-하네스"><span class="pin">1<i>.</i></span> <span>업무용 에이전트와 관리형 하네스</span></h2>
+<p class="lead">완성된 업무용 에이전트를 먼저 써 보고, 우리 업무에 맞추기 어려우면 관리형 하네스로 만듭니다. 세밀하게 통제해야 할 때만 모두 직접 만듭니다.</p>
+<h3 id="1장-문제">문제</h3>
+<p>에이전트가 보고서를 쓰려면 AI 모델만으로는 부족합니다. 코드를 안전하게 실행할 샌드박스, 작업 파일을 보관할 곳, 접근을 통제하는 보안이 필요합니다. 2025년에는 이런 환경까지 직접 만드는 일이 많았습니다. 그때 동료들과 만든 보고서 에이전트(Deep Insight)에서는 샌드박스를 만들고 관리하는 코드만 약 3,000줄이었습니다(<a class="cite" href="https://github.com/aws-samples/sample-deep-insight/tree/main/managed-agentcore">저장소</a>&nbsp;<a class="cite" href="#ref-17">[17]</a>, 2026년 12월&nbsp;9일 기준).</p>
+<p>우리 업무에 맞추는 일도 쉽지 않습니다. 국내 중소기업 조사에서 AI를 구축하고 시험하는 단계의 기업이 가장 많이 꼽은 어려움은 업무 특성에 맞게 시스템을 고치는 일(44.6%)이었습니다(<a class="cite" href="https://biz.sbs.co.kr/article/20000343662">메인비즈협회 조사</a>&nbsp;<a class="cite" href="#ref-1">[1]</a>). 모두 직접 만들면 관리할 것이 많고, 완성된 제품만 쓰면 우리 업무에 맞추기 어려울 수 있습니다. 그래서 어디까지 직접 만들지부터 정해야 합니다.</p>
+<h3 id="1장-무엇인가">무엇인가</h3>
+<p>회사가 에이전트를 마련하는 방법은 세&nbsp;가지입니다. 자동차에 비유하면 이렇습니다.</p>
+<ul>
+<li><strong>업무용 에이전트는 기사까지 함께 제공되는 차입니다.</strong> 회사가 도입해 직원에게 제공하는 완성된 에이전트입니다. 엔진(AI 모델)도, 핸들과 브레이크(하네스)도 이미 갖춰져 있어 직원은 목적지(할 일)만 말하면 됩니다.</li>
+<li><strong>관리형 하네스는 정비까지 맡기는 맞춤 차입니다.</strong> 기술 회사가 대신 운영하는 에이전트 실행 환경입니다. 핸들, 브레이크, 계기판이 달린 차체를 기술 회사가 만들고 정비합니다. 에이전트를 실행하는 서버, 샌드박스, 권한 설정, 실행 기록이 여기에 들어갑니다. 우리는 엔진(AI 모델)을 고르고, 실을 장비(도구)와 운전 수칙(지침), 목적지(할 일)를 정합니다.</li>
+<li><strong>직접 만든 하네스는 부품부터 조립한 차입니다.</strong> 엔진(AI 모델)을 고른 뒤 핸들(일하는 순서), 브레이크(권한 제한과 중지 기능), 계기판(실행 기록)까지 직접 만들어 답니다. 모든 부품을 우리가 고를 수 있지만, 정비(서버 운영과 보안)도 우리가 합니다.</li>
+</ul>
+<p>그림&nbsp;4는 세 방법에서 우리가 정하는 부분을 비교한 것입니다. 직접 만드는 부분이 많을수록 우리가 정하고 관리할 일도 늘어납니다.</p>
+<figure class="fig" id="그림-4"><a href="images/fig04-three-ways.png"><img src="images/fig04-three-ways.png" width="1920" height="1080" loading="lazy" decoding="async" alt="세 가지 방법을 깃발(할 일), 사람(지침과 도구), 엔진(AI 모델), 차(하네스)로 나타냈고, 우리가 정하는 것은 남색, 기술 회사가 제공하는 것은 회색이다. 업무용 에이전트는 기사까지 회색인 차이고 우리는 할 일만 정한다. 관리형 하네스는 회색 차에 남색 엔진을 얹었고, 지침과 도구를 우리가 정하고 AI 모델은 제공하는 것 가운데 고른다. 직접 만든 하네스는 남색 차 앞에 엔진, 핸들, 브레이크, 계기판이 놓여 있고, AI 모델을 자유롭게 고르며 하네스도 우리가 만들고 정비한다."></a>
+<figcaption><b>그림 4.</b> 에이전트를 마련하는 세&nbsp;가지 방법. 깃발은 할 일을, 사람은 지침과 도구를, 엔진은 AI 모델을, 차는 하네스를 뜻합니다. 남색은 우리가 정하는 것이고, 회색은 기술 회사가 제공하는 것입니다.</figcaption></figure>
+<p>대표 제품은 표&nbsp;3과 같습니다. 매주 되풀이하는 보고서는 공식 페이지에도 예로 나옵니다(<a class="cite" href="https://claude.com/product/cowork">Anthropic</a>&nbsp;<a class="cite" href="#ref-18">[18]</a>, <a class="cite" href="https://aws.amazon.com/quick/faqs/">AWS</a>&nbsp;<a class="cite" href="#ref-19">[19]</a>, <a class="cite" href="https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/">Google</a>&nbsp;<a class="cite" href="#ref-20">[20]</a>, <a class="cite" href="https://openai.com/index/introducing-workspace-agents-in-chatgpt/">OpenAI</a>&nbsp;<a class="cite" href="#ref-21">[21]</a>).</p>
+<figure class="tbl wide firms" id="표-3"><div class="scroll"><table role="table"><thead role="rowgroup"><tr role="row"><th class="s" role="columnheader" scope="col">회사</th><th role="columnheader" scope="col">제품</th><th role="columnheader" scope="col">단계</th><th role="columnheader" scope="col">관리자가 정하는 것</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th class="s" role="rowheader" scope="row">Anthropic</th><td role="cell" data-l="제품">Claude Cowork</td><td role="cell" data-l="단계">정식(4월)</td><td role="cell" data-l="관리자가 정하는 것">쓸 수 있는 사람, 지출 한도</td></tr>
+<tr role="row"><th class="s" role="rowheader" scope="row">AWS</th><td role="cell" data-l="제품">AWS Quick</td><td role="cell" data-l="단계">정식(2025년 10월)</td><td role="cell" data-l="관리자가 정하는 것">에이전트를 만들고 공유할 수 있는 사람, 직원별 에이전트 실행 시간 한도</td></tr>
+<tr role="row"><th class="s" role="rowheader" scope="row">Google</th><td role="cell" data-l="제품">Gemini agent (기업용)</td><td role="cell" data-l="단계">12월&nbsp;10일부터 차례로 제공</td><td role="cell" data-l="관리자가 정하는 것">데이터 접근 규칙, 승인이 필요한 일</td></tr>
+<tr role="row"><th class="s" role="rowheader" scope="row">Microsoft</th><td role="cell" data-l="제품">Copilot Cowork</td><td role="cell" data-l="단계">정식(6월)</td><td role="cell" data-l="관리자가 정하는 것">쓸 수 있는 사람, 지출 한도</td></tr>
+<tr role="row"><th class="s" role="rowheader" scope="row">OpenAI</th><td role="cell" data-l="제품">ChatGPT Work</td><td role="cell" data-l="단계">7월 공개, 12월부터 ChatGPT에 통합 중</td><td role="cell" data-l="관리자가 정하는 것">쓸 수 있는 사람, 연결할 도구, 지출 한도</td></tr>
+</tbody></table></div>
+<figcaption><b>표 3.</b> 업무용 에이전트 다섯 제품. 공식 페이지(<a class="cite" href="https://claude.com/resources/articles/cowork-for-enterprise">Anthropic</a>&nbsp;<a class="cite" href="#ref-22">[22]</a>, <a class="cite" href="https://aws.amazon.com/quick/enterprise/">AWS</a>&nbsp;<a class="cite" href="#ref-23">[23]</a>, <a class="cite" href="https://docs.aws.amazon.com/quick/latest/userguide/managing-limit-profiles.html">AWS 문서</a>&nbsp;<a class="cite" href="#ref-24">[24]</a>, <a class="cite" href="https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent">Google</a>&nbsp;<a class="cite" href="#ref-3">[3]</a>, <a class="cite" href="https://www.microsoft.com/en-us/copilot/blog/2026/06/16/copilot-cowork-is-now-generally-available/">Microsoft</a>&nbsp;<a class="cite" href="#ref-25">[25]</a>, <a class="cite" href="https://openai.com/index/chatgpt-for-your-most-ambitious-work/">OpenAI</a>&nbsp;<a class="cite" href="#ref-26">[26]</a>)에서 2026년 12월 23~25일에 확인했습니다. 회사는 영문 이름의 알파벳순으로 적었습니다. 맨 오른쪽 열에는 공식 페이지가 소개한 대표 기능만 적었습니다. 시험판인 Autopilot은 <a href="#표-2">표&nbsp;2</a>에만 적었습니다.</figcaption></figure>
+<p>2025년의 Deep Insight는 부품부터 조립한 차였습니다. 그때 직접 만든 세&nbsp;가지를 지금의 관리형 하네스와 비교하면 표&nbsp;4와 같습니다.</p>
+<figure class="tbl" id="표-4"><div class="scroll"><table role="table"><thead role="rowgroup"><tr role="row"><th class="s" role="columnheader" scope="col">필요한 기능</th><th role="columnheader" scope="col">2025년, 직접 만든 것</th><th role="columnheader" scope="col">2026년, 관리형 하네스가 제공하는 것</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th class="s" role="rowheader" scope="row">코드 실행</th><td role="cell" data-l="2025년, 직접 만든 것">요청마다 여는 샌드박스(AWS Fargate의 컨테이너)</td><td role="cell" data-l="2026년, 관리형 하네스가 제공하는 것">작업마다 열리는 샌드박스</td></tr>
+<tr role="row"><th class="s" role="rowheader" scope="row">파일 보관</th><td role="cell" data-l="2025년, 직접 만든 것">작업별로 폴더를 나눈 외부 저장소</td><td role="cell" data-l="2026년, 관리형 하네스가 제공하는 것">작업 중인 파일과 대화 보관</td></tr>
+<tr role="row"><th class="s" role="rowheader" scope="row">보안</th><td role="cell" data-l="2025년, 직접 만든 것">외부와 분리한 내부 네트워크와 접근 권한</td><td role="cell" data-l="2026년, 관리형 하네스가 제공하는 것">에이전트가 쓸 도구와 접근 권한 설정</td></tr>
+</tbody></table></div>
+<figcaption><b>표 4.</b> Deep Insight에서 직접 만든 기능과 관리형 하네스의 기능. 오른쪽 열은 표&nbsp;5의 공식 문서를 기준으로 정리했으며, Deep Insight를 관리형 하네스로 옮겨 본 결과는 아닙니다.</figcaption></figure>
+<p>제가 관리형 하네스로 만든 부품 사양 안내 에이전트는 이름, 지침, 쓸 도구를 적은 설정 파일이 8줄입니다(<a class="cite" href="https://github.com/gonsoomoon-ml/agent-hosting-hub/tree/main/dev_team/preloaded_agents/spec_assistant">저장소</a>&nbsp;<a class="cite" href="#ref-27">[27]</a>). Deep Insight보다 훨씬 간단한 일을 하고 도구는 따로 만들었으니 같은 조건의 비교는 아니지만, 에이전트를 실행할 서버는 만들지 않았습니다.</p>
+<h3 id="1장-어떻게-동작하나">어떻게 동작하나</h3>
+<p>업무용 에이전트는 직원이 일을 요청하거나 예약하면 시작합니다. 연결된 메일, 문서, 업무 앱에서 자료를 찾아 결과물을 만듭니다. 메일 발송처럼 중요한 일은 직원이 승인한 뒤에 실행하게 할 수 있습니다(<a class="cite" href="https://learn.microsoft.com/en-us/copilot/cowork/">Microsoft 문서</a>&nbsp;<a class="cite" href="#ref-28">[28]</a>).</p>
+<p>관리형 하네스는 우리가 설정하는 일부터 시작합니다. 제품마다 이름은 달라도 순서는 비슷합니다.</p>
+<ol>
+<li><strong>설정합니다.</strong> AI 모델을 고르고, 지침을 쓰고, 에이전트가 쓸 도구와 데이터를 연결합니다.</li>
+<li><strong>샌드박스가 열립니다.</strong> 일을 요청하면 하네스가 코드를 실행할 샌드박스를 엽니다. 에이전트가 만든 코드에 문제가 있어도 샌드박스 밖의 시스템에 주는 영향을 줄일 수 있습니다.</li>
+<li><strong>에이전트가 일합니다.</strong> AI 모델이 다음에 할 일을 판단하면 하네스가 도구나 코드를 실행하고 결과를 모델에 돌려줍니다. 일이 끝날 때까지 이 과정을 되풀이합니다.</li>
+<li><strong>사람이 확인합니다.</strong> 결과물과 실행 기록을 보고, 고칠 점이 있으면 지침이나 도구를 바꿉니다.</li>
+</ol>
+<h3 id="1장-우리-업무에-적용하면">우리 업무에 적용하면</h3>
+<p><strong>매출 보고서에 적용한다면.</strong> 먼저 업무용 에이전트에 지난주 매출 파일을 주고 초안을 만들게 해 봅니다. 결과가 쓸 만하면 매주 만들도록 예약합니다. 한 컨설팅 회사는 완성된 제품이 필요한 기능의 80%를 넘게 충족하는지를 구매 기준 가운데 하나로 듭니다(<a class="cite" href="https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2026/25-19086-agentic-ai-untangled-navigating-the-build-buy-or-borrow.pdf">KPMG</a>&nbsp;<a class="cite" href="#ref-29">[29]</a>). 사내 시스템이나 고객용 서비스에 넣어야 하면 관리형 하네스로 만듭니다. 이때는 담당자가 네&nbsp;가지를 정합니다.</p>
+<ul>
+<li><strong>지침:</strong> 어떤 숫자를 비교하고, 어떤 형식으로 쓸지 적습니다.</li>
+<li><strong>데이터:</strong> 매출 데이터를 읽기 전용으로 연결합니다.</li>
+<li><strong>허용할 일:</strong> 분석 코드 실행과 보고서 초안 작성까지만 허용합니다. 메일 발송은 허용하지 않습니다.</li>
+<li><strong>확인할 사람:</strong> 담당자가 숫자를 확인한 뒤에 보고서를 공유합니다.</li>
+</ul>
+<p><strong>제품을 고른다면.</strong> 새 제품을 도입하기 전에 지금 쓰는 챗봇부터 확인합니다. 업무용 에이전트를 챗봇과 합치는 회사가 늘고 있어(<a class="cite" href="https://claude.com/changelog/unified-claude-enterprise-generally-available">Anthropic</a>&nbsp;<a class="cite" href="#ref-30">[30]</a>, <a class="cite" href="https://blogs.microsoft.com/blog/2026/09/25/introducing-the-new-copilot-with-home-code-and-autopilot/">Microsoft</a>&nbsp;<a class="cite" href="#ref-31">[31]</a>, <a class="cite" href="https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt">OpenAI</a>&nbsp;<a class="cite" href="#ref-32">[32]</a>), 이미 쓰는 챗봇에 에이전트 기능이 추가됐을 수 있습니다. 그다음 업무용 에이전트의 기본 상태를 확인합니다. 처음부터 켜져 있는 제품(<a class="cite" href="https://support.claude.com/en/articles/13455879-use-claude-cowork-on-team-and-enterprise-plans">Anthropic 도움말</a>&nbsp;<a class="cite" href="#ref-33">[33]</a>)도 있고, 관리자가 켜야 쓸 수 있는 제품(<a class="cite" href="https://learn.microsoft.com/en-us/copilot/cowork/cowork-admin-governance">Microsoft 문서</a>&nbsp;<a class="cite" href="#ref-34">[34]</a>)도 있습니다. 개인 에이전트가 회사용 요금제에서 기본으로 켜지는 경우(<a class="cite" href="https://claude.com/changelog/claude-duet-out-of-research-preview">Anthropic</a>&nbsp;<a class="cite" href="#ref-35">[35]</a>, <a class="cite" href="https://openai.com/index/introducing-dots/">OpenAI</a>&nbsp;<a class="cite" href="#ref-6">[6]</a>)도 있으니 함께 확인합니다.</p>
+<p>관리형 하네스는 세&nbsp;가지를 확인합니다.</p>
+<ul>
+<li><strong>단계:</strong> 표&nbsp;5의 다섯 제품 가운데 정식은 하나이고, 나머지는 시험판입니다. 시험판이라고 미룰 필요는 없습니다. 먼저 써 보며 경험을 쌓는 회사도 있습니다(<a href="#5-실행-우선순위">5장</a>). 다만 시험판에는 기밀 데이터를 넣지 말라고 안내하는 제품(<a class="cite" href="https://docs.cloud.google.com/gemini/platform/build/managed-agents/sandbox-environment">Google 문서</a>&nbsp;<a class="cite" href="#ref-36">[36]</a>)도 있고, 실제 업무에는 권하지 않는다고 안내하는 제품(<a class="cite" href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness">Microsoft 문서</a>&nbsp;<a class="cite" href="#ref-37">[37]</a>)도 있으니, 이용 조건을 확인하고 기밀이 아닌 데이터로 시작합니다.</li>
+<li><strong>AI 모델:</strong> 그 회사의 모델만 쓸 수 있는 제품과 여러 회사의 모델을 고를 수 있는 제품이 있습니다.</li>
+<li><strong>코드를 실행하고 파일을 두는 곳:</strong> 이 부분을 우리 회사 서버에 둘 수 있는 제품도 있습니다. 그래도 AI 모델이 읽는 내용은 모델을 운영하는 회사로 전송됩니다.</li>
+</ul>
+<figure class="tbl wide firms" id="표-5"><div class="scroll"><table role="table"><thead role="rowgroup"><tr role="row"><th class="s" role="columnheader" scope="col">회사</th><th role="columnheader" scope="col">제품</th><th class="s" role="columnheader" scope="col">단계</th><th role="columnheader" scope="col">쓸 수 있는 AI 모델</th><th role="columnheader" scope="col">코드를 실행하고 파일을 두는 곳</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th class="s" role="rowheader" scope="row">Anthropic</th><td role="cell" data-l="제품">Claude Managed Agents</td><td class="s" role="cell" data-l="단계">시험판</td><td role="cell" data-l="쓸 수 있는 AI 모델">Claude</td><td role="cell" data-l="코드를 실행하고 파일을 두는 곳">Anthropic 클라우드, 우리 회사 서버</td></tr>
+<tr role="row"><th class="s" role="rowheader" scope="row">AWS</th><td role="cell" data-l="제품">AgentCore harness</td><td class="s" role="cell" data-l="단계">정식</td><td role="cell" data-l="쓸 수 있는 AI 모델">Bedrock이 제공하는 모델, OpenAI와 Gemini 등 다른 회사 모델</td><td role="cell" data-l="코드를 실행하고 파일을 두는 곳">AWS 클라우드</td></tr>
+<tr role="row"><th class="s" role="rowheader" scope="row">Google</th><td role="cell" data-l="제품">Gemini API Managed Agents</td><td class="s" role="cell" data-l="단계">시험판</td><td role="cell" data-l="쓸 수 있는 AI 모델">Gemini</td><td role="cell" data-l="코드를 실행하고 파일을 두는 곳">Google 클라우드, 우리 회사 서버</td></tr>
+<tr role="row"><th class="s" role="rowheader" scope="row">Microsoft</th><td role="cell" data-l="제품">Copilot harness</td><td class="s" role="cell" data-l="단계">시험판</td><td role="cell" data-l="쓸 수 있는 AI 모델">Microsoft Foundry가 지원하는 모델</td><td role="cell" data-l="코드를 실행하고 파일을 두는 곳">Microsoft 클라우드</td></tr>
+<tr role="row"><th class="s" role="rowheader" scope="row">OpenAI</th><td role="cell" data-l="제품">Agents API</td><td class="s" role="cell" data-l="단계">시험판</td><td role="cell" data-l="쓸 수 있는 AI 모델">OpenAI 모델</td><td role="cell" data-l="코드를 실행하고 파일을 두는 곳">OpenAI 클라우드, 우리 회사 서버</td></tr>
+</tbody></table></div>
+<figcaption><b>표 5.</b> 관리형 하네스 다섯 제품. 공식 문서(<a class="cite" href="https://platform.claude.com/docs/en/managed-agents/overview">Anthropic</a>&nbsp;<a class="cite" href="#ref-4">[4]</a>, <a class="cite" href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness.html">AWS</a>&nbsp;<a class="cite" href="#ref-38">[38]</a>, <a class="cite" href="https://aistudio.google.com/docs/agent-environment">Google</a>&nbsp;<a class="cite" href="#ref-39">[39]</a>, <a class="cite" href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness">Microsoft</a>&nbsp;<a class="cite" href="#ref-37">[37]</a>, <a class="cite" href="https://developers.openai.com/api/docs/guides/agents-api/architecture">OpenAI</a>&nbsp;<a class="cite" href="#ref-40">[40]</a>)에서 2026년 12월&nbsp;22일에 확인했습니다. 회사는 영문 이름의 알파벳순으로 적었습니다. '우리 회사 서버'는 적어도 코드를 실행하고 파일을 두는 부분을 우리 서버에 둘 수 있다는 뜻입니다. AWS에서 OpenAI나 Gemini에 바로 연결하려면 그 회사에서 발급받은 키가 필요합니다(<a class="cite" href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-models.html">AWS</a>&nbsp;<a class="cite" href="#ref-41">[41]</a>). Google의 관리형 하네스에서는 Gemini를 쓰지만, Google의 개발 도구로 직접 만드는 에이전트에는 Claude나 OpenAI 모델도 쓸 수 있습니다(<a class="cite" href="https://adk.dev/agents/models/">Google</a>&nbsp;<a class="cite" href="#ref-42">[42]</a>).</figcaption></figure>
+<p><strong>직접 만드는 편이 나은 경우.</strong> 모든 에이전트를 관리형 하네스로 만들 필요는 없습니다. 실행 과정을 모두 통제해야 하는 일은 코드를 직접 짜는 방식이 맞습니다(<a class="cite" href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview">Microsoft 문서</a>&nbsp;<a class="cite" href="#ref-43">[43]</a>). 관리형으로 시작했다가 설정만으로 부족해지면 코드로 내보내 이어서 개발할 수 있는 제품(<a class="cite" href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-export.html">AWS 문서</a>&nbsp;<a class="cite" href="#ref-44">[44]</a>)도 있습니다.</p>
+<p><strong>기업들이 지금 하는 일.</strong> 미국의 한 기업용 통신 서비스 회사에서는 한 관리자가 매달 손으로 하던 제품 출시 점검을 업무용 에이전트에 위임했습니다. 에이전트는 빠진 단계를 찾아내고, 담당자와 다음에 할 일을 적은 보고서를 만듭니다(<a class="cite" href="https://openai.com/index/chatgpt-for-your-most-ambitious-work/">RingCentral, OpenAI 고객 사례</a>&nbsp;<a class="cite" href="#ref-26">[26]</a>). 국내 한 전자 회사는 개발자가 아닌 직원도 에이전트를 만들 수 있게 지원하고, 민감한 데이터는 외부와 분리된 전용 환경에서 관리합니다(<a class="cite" href="https://news.mtn.co.kr/news-detail/2026071311065613385">삼성전자, Google 발표</a>&nbsp;<a class="cite" href="#ref-45">[45]</a>, 2026년 7월).</p>
+<p><strong>준비하는 일.</strong> 국내 한 에너지 회사는 글로 지시해 에이전트를 만드는 기능과 실행 결과를 평가하는 과정을 다음 단계로 추진하겠다고 밝혔습니다(<a class="cite" href="https://aws.amazon.com/ko/blogs/tech/gs-energy-smus-agentcore/">GS에너지, AWS 고객 사례</a>&nbsp;<a class="cite" href="#ref-46">[46]</a>, 2026년 10월).</p>
+<h3 id="1장-남은-과제">남은 과제</h3>
+<p>만들기가 쉬워지면 에이전트는 빠르게 늘어납니다. 직원 15명이 만들기 시작한 미국의 한 법률 문서 송달 회사는 한 달 만에 에이전트를 50개 넘게 운영하게 됐고(<a class="cite" href="https://claude.com/resources/articles/how-abc-legal-turned-every-employee-into-a-builder-with-claude-managed-agents">ABC Legal, Anthropic 고객 사례</a>&nbsp;<a class="cite" href="#ref-47">[47]</a>), 2만 개 넘게 운영하는 국내 통신사도 나왔습니다(<a class="cite" href="https://www.datanet.co.kr/news/articleView.html?idxno=301324">LG유플러스, Microsoft 행사 발표</a>&nbsp;<a class="cite" href="#ref-48">[48]</a>).</p>
+<p>늘어난 에이전트를 누가 책임지고 언제 중지할지는 기술 회사가 대신 정해 주지 않습니다. 그래서 업무용 에이전트든 관리형 하네스든 도입할 때는 등록 절차부터 갖춰야 합니다. 등록과 중지는 <a href="#2-에이전트-거버넌스">2장</a>에서 설명합니다.</p>
+<blockquote><p><strong>우리 업무에 적용해 보기.</strong> 우리 팀이 매주 같은 형식으로 되풀이하는 일은 무엇인가요? 지금 회사가 쓰는 챗봇이나 업무용 에이전트에 그 일을 먼저 위임해 봅니다.</p></blockquote>
+<p class="up"><a href="#목차">목차로 돌아가기</a></p>
+<h2 class="num" id="2-에이전트-거버넌스"><span class="pin">2<i>.</i></span> <span>에이전트 거버넌스</span></h2>
+<p class="lead">회사가 모르는 에이전트는 중지할 수도 없습니다. 사내 에이전트를 모두 등록하고, 책임자와 중지할 방법을 정합니다.</p>
+<h3 id="2장-문제">문제</h3>
+<p>에이전트가 늘면 회사가 모르는 에이전트가 생깁니다. 한국을 포함한 8개국의 CIO(최고정보책임자) 685명에게 물은 조사에서 90%는 에이전트를 모두 추적한다고 답했습니다. 그런데 81%는 정식 절차 밖에서 만든 에이전트를 다 파악하지 못한다고 했고, 72%는 에이전트가 기대한 성과를 내는지 꾸준히 확인하지 못한다고 했습니다(<a class="cite" href="https://thenextweb.com/news/cio-ai-agent-oversight-dataiku-survey">Dataiku 의뢰, Harris Poll 조사</a>&nbsp;<a class="cite" href="#ref-49">[49]</a>). 의뢰한 곳은 에이전트 관리 제품을 파는 회사입니다.</p>
+<p>회사가 모르는 에이전트는 문제가 생겨도 중지하기 어렵습니다. 누가 어떤 일을 위해 만들었는지 적어 두지 않으면 책임질 사람을 찾기 어렵습니다. 직원의 계정을 함께 쓰는 에이전트라면, 기록만 보고는 사람이 한 일인지 에이전트가 한 일인지 구분하기도 어렵습니다.</p>
+<h3 id="2장-무엇인가">무엇인가</h3>
+<p>에이전트 거버넌스(agent governance)는 에이전트가 해도 되는 일을 정하고, 그대로 지키게 하는 체계입니다. 기본은 세&nbsp;가지입니다. 자동차에 비유하면 이렇습니다.</p>
+<ul>
+<li><strong>에이전트 ID는 번호판입니다.</strong> 직원의 계정을 함께 쓰지 않고 에이전트마다 고유한 번호를 주어, 어느 에이전트가 한 일인지 구분합니다.</li>
+<li><strong>에이전트 레지스트리(agent registry)는 차량 대장입니다.</strong> 에이전트의 이름, 용도, 책임자를 적습니다.</li>
+<li><strong>중지 기능은 운행 중지입니다.</strong> 문제가 생기면 실행 중인 일을 멈추고 새 일을 받지 않게 합니다.</li>
+</ul>
+<h3 id="2장-어떻게-동작하나">어떻게 동작하나</h3>
+<p>에이전트를 도입해서 종료할 때까지 네 단계를 거칩니다.</p>
+<ol>
+<li><strong>등록합니다.</strong> 레지스트리에 적고, 써도 되는지 심사합니다.</li>
+<li><strong>권한을 줍니다.</strong> 에이전트 ID마다 볼 수 있는 데이터와 할 수 있는 일을 정합니다. 되돌리기 어려운 일은 실행하기 전에 사람이 승인하게 합니다(human-in-the-loop).</li>
+<li><strong>기록을 확인합니다.</strong> 어떤 도구를 쓰고 어떤 결정을 내렸는지, 비용이 얼마나 들었는지, 목표한 성과를 내는지 봅니다.</li>
+<li><strong>중지하거나 종료합니다.</strong> 문제가 생기면 잠시 중지하고, 더 쓸 이유가 없으면 운영을 종료합니다.</li>
+</ol>
+<h3 id="2장-우리-업무에-적용하면">우리 업무에 적용하면</h3>
+<p><strong>매출 보고서에 적용한다면.</strong> 에이전트를 등록할 때 다섯 가지를 적습니다. 이름과 용도만 적으면 계속 쓸 가치가 있는지 판단할 수 없으므로, 성과 목표와 종료 기준도 함께 적습니다. 숫자와 기간은 예시입니다.</p>
+<ul>
+<li><strong>책임자:</strong> 영업팀장. 에이전트가 틀리면 고쳐서 계속 쓸지 중지할지 결정합니다.</li>
+<li><strong>권한:</strong> 매출 데이터를 읽기만 합니다. 메일 발송은 허용하지 않습니다.</li>
+<li><strong>성과 목표:</strong> 보고서 초안을 만드는 시간을 절반으로 줄입니다.</li>
+<li><strong>중지 기준:</strong> 보고서의 합계가 매출 시스템의 숫자와 다르거나, 매출 시스템과 대조하지 못하면 바로 중지합니다.</li>
+<li><strong>종료 기준:</strong> 석 달 안에 목표를 이루지 못하거나 쓰는 사람이 없으면 종료합니다.</li>
+</ul>
+<p>그림&nbsp;5는 이 가운데 중지 기준을 적용하는 모습입니다. 합계가 원본과 같으면 담당자가 확인한 뒤에 공유하고, 다르거나 대조하지 못하면 바로 중지합니다.</p>
+<figure class="fig" id="그림-5"><a href="images/fig05-stop-rule.png"><img src="images/fig05-stop-rule.png" width="1920" height="1080" loading="lazy" decoding="async" alt="매출 보고서 에이전트의 등록 카드에 책임자는 영업팀장, 권한은 매출 데이터 읽기, 중지 기준은 합계가 다르거나 대조하지 못할 때라고 적혀 있다. 에이전트가 쓴 보고서의 총매출 22,787,840원을 원본 주문 1,144건의 합계 22,787,840원과 대조한다. 같으면 담당자가 확인하고 공유한다. 다르거나 대조하지 못하면 바로 중지하고 영업팀장이 결정한다."></a>
+<figcaption><b>그림 5.</b> 매출 보고서에 중지 기준을 적용하는 순서. 총매출은 Deep Insight의 예시 보고서에서 가져왔고, 주문 1,144건의 합계는 예시 데이터를 2026년 12월&nbsp;24일에 다시 더한 값입니다(<a class="cite" href="https://github.com/aws-samples/sample-deep-insight/tree/main/deep-insight-web">Deep Insight 저장소</a>&nbsp;<a class="cite" href="#ref-50">[50]</a>). 책임자와 권한은 예시입니다.</figcaption></figure>
+<p>권한을 읽기로 제한하고 중지 기준을 둔 까닭은 세&nbsp;가지입니다.</p>
+<ul>
+<li><strong>권한이 넘치면 피해가 커집니다.</strong> 국내 한 인터넷 회사의 사내 해커톤(하루 동안 시제품을 만드는 대회)에서는, 시험 데이터만 지우려고 AI가 만든 코드가 함께 쓰는 개발용 데이터베이스의 데이터를 지웠습니다. 복구하는 데 20분 넘게 걸렸고, AI 도구에 필요 이상의 권한을 준 것도 원인이었습니다(<a class="cite" href="https://d2.naver.com/helloworld/4821538">네이버 사내 사례</a>&nbsp;<a class="cite" href="#ref-51">[51]</a>, 2026년 7월).</li>
+<li><strong>오류 메시지 없이 틀릴 수 있습니다.</strong> 같은 회사에서 개발자가 아닌 직원이 AI로 만든 업무 현황 화면은, 자료가 1,000건을 넘으면 일부를 빠뜨렸습니다. 오류 메시지가 없어서, 숫자를 직접 대조하다가 우연히 발견했습니다(<a class="cite" href="https://d2.naver.com/helloworld/2017402">네이버 사내 사례</a>&nbsp;<a class="cite" href="#ref-52">[52]</a>, 2026년 4월).</li>
+<li><strong>확인하는 장치도 고장 납니다.</strong> 한 AI 회사는 새 AI 모델을 훈련할 때, 감시 시스템이 제대로 작동하는지 확인하지 못하면 작업을 중지하게 했습니다. 9월부터 11월까지 적어도 41번 중지했고, 그중 33번이 안전 장치의 고장 때문이었습니다(<a class="cite" href="https://openai.com/index/openai-safety-cases-update/">OpenAI 자체 보고서</a>&nbsp;<a class="cite" href="#ref-53">[53]</a>). 그래서 중지 기준에 '대조하지 못하면'을 넣었습니다.</li>
+</ul>
+<p><strong>제품을 고른다면.</strong> 어떤 에이전트까지 중지할 수 있는지 확인합니다. 등록했다고 모두 중지할 수 있는 것은 아닙니다. 직접 입력해 등록한 에이전트는 중지하지 못하는 제품(<a class="cite" href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-quarantining-records.html">AWS 문서</a>&nbsp;<a class="cite" href="#ref-54">[54]</a>)도 있습니다. 그래서 에이전트마다 어디에서 중지하는지도 레지스트리에 적어 둡니다.</p>
+<figure class="tbl wide firms" id="표-6"><div class="scroll"><table role="table"><thead role="rowgroup"><tr role="row"><th class="s" role="columnheader" scope="col">회사</th><th role="columnheader" scope="col">등록</th><th role="columnheader" scope="col">다른 회사 제품으로 만든 에이전트 등록</th><th role="columnheader" scope="col">에이전트 ID</th><th role="columnheader" scope="col">중지할 수 있는 에이전트</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th class="s" role="rowheader" scope="row">Anthropic</th><td role="cell" data-l="등록"><a href="https://platform.claude.com/docs/en/api/beta/agents/list">Managed Agents에서 만든 에이전트만</a> (시험판)</td><td role="cell" data-l="다른 회사 제품으로 만든 에이전트 등록">–</td><td role="cell" data-l="에이전트 ID"><a href="https://claude.com/resources/articles/agent-identity-access-model">Claude Tag</a>, <a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity">서버 설치형 Managed Agents</a></td><td role="cell" data-l="중지할 수 있는 에이전트"><a href="https://claude.com/docs/claude-tag/admins/restrict-access">Claude Tag</a>, <a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/pause-an-agent">서버 설치형 Managed Agents</a></td></tr>
+<tr role="row"><th class="s" role="rowheader" scope="row">AWS</th><td role="cell" data-l="등록"><a href="https://aws.amazon.com/about-aws/whats-new/2026/08/aws-agent-registry-generally-available">AWS Agent Registry</a></td><td role="cell" data-l="다른 회사 제품으로 만든 에이전트 등록"><a href="https://aws.amazon.com/blogs/machine-learning/the-future-of-managing-agents-at-scale-aws-agent-registry-now-in-preview">직접 입력</a></td><td role="cell" data-l="에이전트 ID"><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html">AgentCore Identity</a></td><td role="cell" data-l="중지할 수 있는 에이전트"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-agent-registry-fleet-view-governance/">AgentCore에서 실행하는 에이전트</a></td></tr>
+<tr role="row"><th class="s" role="rowheader" scope="row">Google</th><td role="cell" data-l="등록"><a href="https://docs.cloud.google.com/agent-registry/overview">Agent Registry</a></td><td role="cell" data-l="다른 회사 제품으로 만든 에이전트 등록"><a href="https://docs.cloud.google.com/agent-registry/manual-registration">직접 입력</a></td><td role="cell" data-l="에이전트 ID"><a href="https://docs.cloud.google.com/gemini/platform/govern/agent-identity-overview">Agent Identity</a></td><td role="cell" data-l="중지할 수 있는 에이전트"><a href="https://docs.cloud.google.com/gemini/enterprise/docs/agents-overview">Gemini Enterprise의 에이전트</a></td></tr>
+<tr role="row"><th class="s" role="rowheader" scope="row">Microsoft</th><td role="cell" data-l="등록"><a href="https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview">Agent 365</a></td><td role="cell" data-l="다른 회사 제품으로 만든 에이전트 등록"><a href="https://learn.microsoft.com/en-us/microsoft-agent-365/admin/connected-platforms">연결해 등록</a> (시험판)</td><td role="cell" data-l="에이전트 ID"><a href="https://learn.microsoft.com/en-us/entra/agent-id/what-is-microsoft-entra-agent-id">Entra Agent ID</a></td><td role="cell" data-l="중지할 수 있는 에이전트"><a href="https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-actions">Microsoft 365와 Foundry의 에이전트</a>, 연결한 에이전트 일부(시험판)</td></tr>
+<tr role="row"><th class="s" role="rowheader" scope="row">OpenAI</th><td role="cell" data-l="등록"><a href="https://cdn.openai.com/business-guides-and-resources/workspace-agents-security-overview.pdf">ChatGPT에서 만든 에이전트만</a></td><td role="cell" data-l="다른 회사 제품으로 만든 에이전트 등록"><a href="https://openai.com/index/introducing-openai-frontier/">Frontier</a></td><td role="cell" data-l="에이전트 ID"><a href="https://openai.com/business/frontier/">Frontier</a></td><td role="cell" data-l="중지할 수 있는 에이전트"><a href="https://openai.com/index/introducing-workspace-agents-in-chatgpt/">ChatGPT에서 만든 에이전트</a></td></tr>
+</tbody></table></div>
+<figcaption><b>표 6.</b> 에이전트를 등록하고 중지하는 기능. 각 회사의 공식 문서에서 2026년 12월&nbsp;22일에 확인했습니다. 회사는 영문 이름의 알파벳순으로 적었고, 공식 문서에 나오지 않는 기능은 '–'로 표시했습니다. Claude Tag는 Slack에서 쓰는 에이전트이고, '서버 설치형'은 우리 회사 서버에 설치하는 버전입니다. 활동 기록은 다섯 회사가 모두 제공하므로 뺐습니다.</figcaption></figure>
+<p><strong>기업들이 지금 하는 일.</strong> 국내 한 통신사는 업무 절차가 문서로 있고, 성과를 잴 수 있고, 사람이 매번 개입하지 않아도 일을 끝내는 에이전트에만 정식 번호를 주고 책임자를 정합니다. 등록할 때 정한 목표를 확인하고, 잘 쓰이지 않으면 종료합니다(<a class="cite" href="https://www.newscj.com/news/articleView.html?idxno=3443619">SK텔레콤</a>&nbsp;<a class="cite" href="#ref-15">[15]</a>). 국내 한 자동차 부품 회사는 에이전트와 스킬을 등록할 때 관리자의 승인을 받게 하고, 직원은 승인된 것만 찾아 쓰게 합니다(<a class="cite" href="https://aws.amazon.com/ko/blogs/tech/ks-ax-ai-platform-with-bedrock-agentcore/">경신홀딩스, AWS 고객 사례</a>&nbsp;<a class="cite" href="#ref-55">[55]</a>).</p>
+<p><strong>준비하는 일.</strong> 국내 통신사 두 곳은 2027년 계획을 밝혔습니다. 한 곳은 에이전트마다 누가 일을 위임했고, 어떤 권한을 주었고, 실제로 무엇을 했는지를 함께 관리할 계획입니다(<a class="cite" href="https://www.itdaily.kr/news/articleView.html?idxno=243758">KT</a>&nbsp;<a class="cite" href="#ref-56">[56]</a>, 2026년 12월). 다른 한 곳은 에이전트를 평가하고 문제가 있는 에이전트를 격리하는 일을 자동화할 계획입니다(<a class="cite" href="https://www.datanet.co.kr/news/articleView.html?idxno=301324">LG유플러스, Microsoft 행사 발표</a>&nbsp;<a class="cite" href="#ref-48">[48]</a>, 2026년 12월). 금융회사는 2027년부터 도구별 권한 제한, 사람의 승인, 강제 중지 기능, 실행 기록을 정식 기준으로 점검받습니다(<a class="cite" href="https://www.khan.co.kr/article/202610071454001">금융보안원</a>&nbsp;<a class="cite" href="#ref-57">[57]</a>, 2026년 10월).</p>
+<h3 id="2장-남은-과제">남은 과제</h3>
+<p>등록과 승인 절차를 갖춰도 사람이 놓치는 일은 생깁니다.</p>
+<ul>
+<li><strong>승인 요청이 많으면 덜 살핍니다.</strong> 참가자 1,053명에게 코딩 에이전트의 작업을 하나씩 승인하게 하고 위험한 명령을 하나 섞어 둔 시험에서, 이를 알아채고 막은 사람은 약 14%였습니다. 승인 요청을 50번 이상 받은 뒤에는 약 5%로 떨어졌습니다(<a class="cite" href="https://claude.com/resources/articles/auto-mode-default-in-claude-code">Anthropic 시험</a>&nbsp;<a class="cite" href="#ref-58">[58]</a>).</li>
+<li><strong>최종 보고만 읽어서는 부족합니다.</strong> 한 AI 회사가 사내 연구팀이 쓰는 에이전트를 조사해 보니, 에이전트가 스스로 내린 연구 설계 결정 가운데 최종 보고에 적은 것은 절반이 조금 안 됐습니다(<a class="cite" href="https://openai.com/index/human-oversight-of-ai-research/">OpenAI 조사</a>&nbsp;<a class="cite" href="#ref-59">[59]</a>).</li>
+<li><strong>기록이 너무 많아 다 볼 수 없습니다.</strong> 한 비영리 평가 기관이 한 AI 회사의 사내 에이전트를 두 달가량 살펴봤습니다. 감시 AI가 의심스럽다고 표시한 작업은 한 달에 1,500만~2,500만 건이었고, 여러 단계로 추려 사람이 자세히 읽은 기록은 900~1,500건이었습니다. 에이전트가 지시를 어기고 학습 자료 91개를 뺐을 때도, 자료의 책임자는 알아채지 못한 채 승인했습니다(<a class="cite" href="https://metr.org/blog/2026-12-22-anthropic-control-assessment/">METR 평가</a>&nbsp;<a class="cite" href="#ref-60">[60]</a>).</li>
+</ul>
+<p>앞의 두 결과는 에이전트 제품을 파는 회사가 직접 조사한 것이고, 세 번째는 평가의 대가를 받지 않은 외부 기관이 발표한 것입니다.</p>
+<p>그래서 승인은 되돌리기 어려운 일에만 받고, 에이전트가 내린 주요 결정은 보고서와 따로 적게 합니다. 승인 요청을 줄이는 방법도 쓰이기 시작했습니다. 에이전트가 일을 실행하기 전에 AI와 보안 규칙으로 검사해, 위험이 큰 일만 사람에게 묻거나 중지하는 방식입니다. 한 기술 회사는 이 방식으로 사내 작업의 약 99%를 멈추지 않고 실행했지만, 한 가지 안전 장치로 모든 공격을 막을 수는 없다고 덧붙였습니다(<a class="cite" href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/">Google DeepMind 발표</a>&nbsp;<a class="cite" href="#ref-61">[61]</a>).</p>
+<p>회사가 등록할 수 없는 에이전트도 있습니다. 고객과 직원이 개인적으로 쓰는 외부 에이전트입니다. 외부 에이전트에 대비하는 방법은 <a href="#3-외부-에이전트-액세스-정책">3장</a>에서 설명합니다.</p>
+<blockquote><p><strong>우리 업무에 적용해 보기.</strong> 우리 팀의 에이전트가 틀리면 누가 알아채고 중지하나요? 바로 떠오르는 사람이 없다면 책임자부터 정합니다.</p></blockquote>
+<p class="up"><a href="#목차">목차로 돌아가기</a></p>
+<h2 class="num" id="3-외부-에이전트-액세스-정책"><span class="pin">3<i>.</i></span> <span>외부 에이전트 액세스 정책</span></h2>
+<p class="lead">고객과 직원이 쓰는 개인 에이전트는 이미 여러 기업의 시스템을 이용하고 있습니다. 볼 수 있는 정보와 할 수 있는 일을 단계로 나눠 정합니다.</p>
+<h3 id="3장-문제">문제</h3>
+<p>개인 에이전트는 개인이 직접 골라 쓰는 에이전트입니다. 고객은 상품을 찾고 주문하는 데 쓰고, 직원은 메일과 일정을 처리하는 데 씁니다. 국내 한 은행이 에이전트에게 받은 문의는 10월 38건에서 11월 335건으로 늘었습니다(<a class="cite" href="https://www.koreatimes.co.kr/business/banking-finance/20261211/banks-grapple-with-calls-from-ai-agents-acting-on-behalf-of-customers">우리은행</a>&nbsp;<a class="cite" href="#ref-62">[62]</a>, 2026년 12월). 회사가 도입한 에이전트가 아니므로 레지스트리(에이전트 대장)에 등록할 수도, 직접 중지할 수도 없습니다. 그대로 두기도, 막기도 어려운 이유는 세&nbsp;가지입니다.</p>
+<ul>
+<li><strong>정하지 않으면 예전 규칙이 대신 정합니다.</strong> 미국의 대형 온라인 소매업체 51곳이 공개한 접근 규칙을 살펴본 조사에서, 37곳의 규칙은 고객이 보낸 에이전트까지 막게 돼 있었습니다. 오래전에 다른 문제를 막으려고 만든 규칙이라 의도한 일은 아니었습니다(<a class="cite" href="https://billionsnetwork.substack.com/p/how-top-us-retailers-are-responding">Billions Network 조사</a>&nbsp;<a class="cite" href="#ref-63">[63]</a>).</li>
+<li><strong>규칙을 적어 두기만 해서는 막기 어렵습니다.</strong> 국내 쇼핑몰 조사에서는 접근 규칙 파일(robots.txt)로 자동 접속을 제한한 8곳 모두에서 AI 에이전트가 상품 페이지를 읽었습니다(<a class="cite" href="https://www.aitimes.com/news/articleView.html?idxno=218744">플래티어 조사</a>&nbsp;<a class="cite" href="#ref-64">[64]</a>). 두 조사 모두 관련 제품을 파는 회사가 직접 했습니다. 미국에서는 한 쇼핑몰이 받아 낸 에이전트 차단 명령을 항소심이 취소하기도 했습니다. 접속한 쪽은 AI 회사가 아니라 이용자라고 보았기 때문입니다(<a class="cite" href="https://www.engadget.com/2230471/perplexity-has-successfully-overturned-amazon-injunction-on-its-ai-shopping-bot/">Engadget</a>&nbsp;<a class="cite" href="#ref-65">[65]</a>, 2026년 8월, 소송은 계속).</li>
+<li><strong>직원도 개인 AI 도구를 씁니다.</strong> 회사가 AI 도구를 제공한 직원도 88%는 개인 AI 도구를 업무에 함께 쓴다는 조사가 있습니다(<a class="cite" href="https://news.bloomberglaw.com/legal-exchange-insights-and-commentary/advanced-ai-agents-should-prompt-companies-to-act-fast-on-byod">Gartner 조사</a>&nbsp;<a class="cite" href="#ref-66">[66]</a>).</li>
+</ul>
+<p>그래서 막을지 말지보다 어디까지 허용할지를 정하는 편이 현실적입니다.</p>
+<h3 id="3장-무엇인가">무엇인가</h3>
+<p>외부 에이전트는 회사가 직접 관리할 수 없으니, 우리 시스템 쪽에 규칙을 정합니다. 외부 에이전트가 볼 수 있는 정보와 할 수 있는 일을 정한 이 규칙이 액세스 정책(access policy)입니다. 회사용 요금제에 포함된 개인 에이전트는 회사가 관리할 수 있으니 사내 에이전트로 다룹니다.</p>
+<p>자동차에 비유하면 방문 차량의 출입 규칙입니다. 누구나 들어올 수 있는 주차장, 방문증이 있어야 들어가는 구역, 차에서 내려 사람이 직접 가야 하는 곳을 나눕니다.</p>
+<h3 id="3장-어떻게-동작하나">어떻게 동작하나</h3>
+<p>외부 에이전트는 사람처럼 웹사이트를 열어 클릭하거나, 고객센터에 전화하거나, 회사가 에이전트용으로 만든 연결 창구(MCP 서버, <a href="#4-회사의-데이터와-지식-연결">4장</a>)에 요청합니다. 어떤 방법으로 접근하든 회사가 할 일은 세&nbsp;가지입니다.</p>
+<ol>
+<li><strong>신원을 확인합니다.</strong> 어느 회사의 에이전트인지 확인합니다.</li>
+<li><strong>위임을 확인합니다.</strong> 고객이 그 일을 에이전트에 맡겼는지 확인합니다.</li>
+<li><strong>단계에 맞게 처리하고 기록합니다.</strong> 허용한 일은 처리하고, 허용하지 않은 일은 고객이 직접 하도록 안내합니다.</li>
+</ol>
+<p>신원 확인부터 쉽지 않습니다. 에이전트가 요청에 적는 이름은 누구나 똑같이 적을 수 있기 때문입니다. 그래서 접속한 곳의 IP 주소가 에이전트 회사가 공개한 주소와 같은지 대조합니다. 더 확실한 방법 두&nbsp;가지도 쓰이기 시작했습니다.</p>
+<ul>
+<li><strong>전자 서명(Web Bot Auth):</strong> 요청에 전자 서명을 붙여 어느 회사의 에이전트인지 증명합니다.</li>
+<li><strong>포피(Poppy, Personal Agent Protocol):</strong> 개인 에이전트와 회사를 연결하는 공통 규격입니다. 회사는 허용할 일과 로그인 방법을 웹사이트에 공개합니다. 고객은 그 회사의 페이지에서 직접 로그인하고, 에이전트는 비밀번호를 보지 못한 채 고객이 승인한 범위에서만 일합니다(<a class="cite" href="https://sierra.ai/kr/blog/poppy-in-korea">Sierra</a>&nbsp;<a class="cite" href="#ref-67">[67]</a>).</li>
+</ul>
+<p>표&nbsp;7처럼 에이전트마다 방법이 달라서, 아직은 한 가지 방법으로 모든 에이전트를 확인할 수 없습니다.</p>
+<figure class="tbl firms" id="표-7"><div class="scroll"><table role="table"><thead role="rowgroup"><tr role="row"><th class="s" role="columnheader" scope="col">회사</th><th role="columnheader" scope="col">개인 에이전트</th><th role="columnheader" scope="col">웹사이트에 신원을 밝히는 방법</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th class="s" role="rowheader" scope="row">Anthropic</th><td role="cell" data-l="개인 에이전트">Claude Duet</td><td role="cell" data-l="웹사이트에 신원을 밝히는 방법">요청에 적은 이름(Claude-Agent)과 공개한 IP 주소</td></tr>
+<tr role="row"><th class="s" role="rowheader" scope="row">Google</th><td role="cell" data-l="개인 에이전트">Gemini agent (개인용)</td><td role="cell" data-l="웹사이트에 신원을 밝히는 방법">요청에 적은 이름(Google-Agent)과 공개한 IP 주소. 일부 요청에는 전자 서명(실험 중)</td></tr>
+<tr role="row"><th class="s" role="rowheader" scope="row">Meta</th><td role="cell" data-l="개인 에이전트">Muse</td><td role="cell" data-l="웹사이트에 신원을 밝히는 방법">포피를 쓰는 웹사이트에 포피로 연결</td></tr>
+<tr role="row"><th class="s" role="rowheader" scope="row">OpenAI</th><td role="cell" data-l="개인 에이전트">Dots</td><td role="cell" data-l="웹사이트에 신원을 밝히는 방법">전자 서명</td></tr>
+<tr role="row"><th class="s" role="rowheader" scope="row">Pickle</th><td role="cell" data-l="개인 에이전트">Pickle</td><td role="cell" data-l="웹사이트에 신원을 밝히는 방법">포피를 쓸 계획(12월 발표)</td></tr>
+</tbody></table></div>
+<figcaption><b>표 7.</b> 개인 에이전트가 웹사이트에 신원을 밝히는 방법. 공식 문서(<a class="cite" href="https://support.claude.com/en/articles/18234133-how-do-anthropic-hosted-browsers-identify-themselves-when-they-browse-the-web-on-a-user-s-behalf">Anthropic</a>&nbsp;<a class="cite" href="#ref-68">[68]</a>, <a class="cite" href="https://developers.google.com/crawling/docs/crawlers-fetchers/web-bot-auth">Google</a>&nbsp;<a class="cite" href="#ref-69">[69]</a>, <a class="cite" href="https://developers.openai.com/commerce/agent-access">OpenAI</a>&nbsp;<a class="cite" href="#ref-70">[70]</a>)와 Sierra의 발표(<a class="cite" href="https://sierra.ai/blog/releasing-poppy">Meta</a>&nbsp;<a class="cite" href="#ref-71">[71]</a>, <a class="cite" href="https://sierra.ai/blog/pickle-joins-poppy">Pickle</a>&nbsp;<a class="cite" href="#ref-72">[72]</a>)에서 2026년 12월&nbsp;23일에 확인했습니다. 회사는 영문 이름의 알파벳순으로 적었습니다. 포피는 Sierra와 Meta가 주도하는 규격입니다. Google 문서는 제품 이름을 따로 적지 않고 Google 서버에서 실행하는 에이전트 전체를 설명합니다.</figcaption></figure>
+<p>표&nbsp;7의 방법을 모두 써도 알아볼 수 없는 에이전트가 있습니다. IP 주소와 전자 서명은 에이전트를 만든 회사의 서버에서 접속할 때 확인하는 방법입니다. 그런데 고객의 PC 화면을 직접 조작하는 에이전트(<a href="#4-회사의-데이터와-지식-연결">4장</a>)는 고객의 PC에서 고객의 계정으로 접속합니다. 한 제품으로 송금, 쇼핑, 기사 읽기를 시험해 보니, 웹사이트에는 고객이 직접 한 일처럼 보였고 봇을 가려내는 절차도 통과했습니다(<a class="cite" href="https://www.digitaltrends.com/computing/chatgpt-skydive-is-watching-your-whole-screen-live-leaving-zero-room-for-private-tabs/">Digital Trends</a>&nbsp;<a class="cite" href="#ref-73">[73]</a>, Axios 시험 인용, 2026년 12월).</p>
+<p>출입 규칙에 비유하면 고객의 차를 에이전트가 운전해 온 것과 같습니다. 차만 봐서는 알 수 없으니, 중요한 일은 고객이 차에서 내려 직접 하게 해야 합니다.</p>
+<h3 id="3장-우리-업무에-적용하면">우리 업무에 적용하면</h3>
+<p><strong>온라인 쇼핑몰에 적용한다면.</strong> 그림&nbsp;6처럼 세 단계로 나누고, 단계마다 허용하는 조건은 표&nbsp;8처럼 정합니다. 다른 업종도 같은 방식으로 나눌 수 있습니다. 고객센터라면 영업시간 안내는 1단계, 예약 변경은 2단계, 개인정보 조회는 3단계입니다.</p>
+<figure class="fig" id="그림-6"><a href="images/fig06-three-levels.png"><img src="images/fig06-three-levels.png" width="1920" height="1080" loading="lazy" decoding="async" alt="할 수 있는 일을 조회, 준비, 확정 세 구역으로 나눈 부지에 길이 세 개 있다. 모든 에이전트는 상품과 가격을 조회하는 1단계 끝의 차단기까지 간다. 고객이 승인하고 신원도 확인한 에이전트는 장바구니와 주문 내역을 다루는 2단계 끝의 차단기까지 간다. 결제, 본인 확인, 개인정보 변경 같은 3단계는 횡단보도를 걸어온 고객이 앱이나 웹사이트에서 직접 한다."></a>
+<figcaption><b>그림 6.</b> 외부 에이전트가 할 수 있는 일의 세 단계. 외부 에이전트는 차단기 앞까지만 갈 수 있고, 3단계는 고객이 직접 합니다.</figcaption></figure>
+<figure class="tbl" id="표-8"><div class="scroll"><table role="table"><thead role="rowgroup"><tr role="row"><th class="s" role="columnheader" scope="col">단계</th><th role="columnheader" scope="col">외부 에이전트의 요청</th><th role="columnheader" scope="col">허용하는 조건</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th class="s" role="rowheader" scope="row"><strong>1. 조회</strong></th><td role="cell" data-l="외부 에이전트의 요청">상품, 가격, 재고, 배송비 확인</td><td role="cell" data-l="허용하는 조건">모든 에이전트에 허용하고, 요청 횟수를 제한한다</td></tr>
+<tr role="row"><th class="s" role="rowheader" scope="row"><strong>2. 준비</strong></th><td role="cell" data-l="외부 에이전트의 요청">장바구니 담기, 쿠폰과 주문 내역 확인</td><td role="cell" data-l="허용하는 조건">신원을 확인했고 고객이 승인한 에이전트에만 허용한다</td></tr>
+<tr role="row"><th class="s" role="rowheader" scope="row"><strong>3. 확정</strong></th><td role="cell" data-l="외부 에이전트의 요청">결제, 본인 확인, 개인정보 변경</td><td role="cell" data-l="허용하는 조건">허용하지 않는다. 고객이 우리 앱이나 웹사이트에서 직접 한다</td></tr>
+</tbody></table></div>
+<figcaption><b>표 8.</b> 온라인 쇼핑몰의 액세스 정책 예시. 단계와 조건은 업종과 회사에 맞게 바꿉니다.</figcaption></figure>
+<p>3단계에서는 고객 본인이 했는지 확인하는 방법도 정합니다. 화면을 보는 에이전트는 PC에 뜬 인증번호를 읽을 수 있기 때문입니다. 한 AI 회사가 자기 제품의 도움말에서 알리는 위험입니다(<a class="cite" href="https://support.google.com/gemini/answer/18956635?hl=en">Google</a>&nbsp;<a class="cite" href="#ref-74">[74]</a>). 로그인이나 결제를 사용자에게 넘기는 제품도 있지만, 어디서 멈출지는 우리 회사가 아니라 에이전트를 만든 회사가 정합니다(<a class="cite" href="https://www.digitaltrends.com/computing/chatgpt-skydive-is-watching-your-whole-screen-live-leaving-zero-room-for-private-tabs/">Digital Trends</a>&nbsp;<a class="cite" href="#ref-73">[73]</a>). 그래서 인증번호를 입력하게 하기보다 휴대폰의 지문이나 얼굴 인증처럼 에이전트가 대신할 수 없는 방법을 권합니다.</p>
+<p><strong>매출 보고서에 적용한다면.</strong> 직원이 개인 에이전트에 매출 자료를 올려 보고서를 만들 수도 있습니다. 그래서 직원에게 세&nbsp;가지를 알립니다. 개인 에이전트에 올리면 안 되는 자료(공개 전 매출, 고객 정보), 연결하면 안 되는 계정(회사 메일, 사내 시스템), 대신 쓸 수 있는 업무용 에이전트입니다.</p>
+<p>회의를 받아 적는 에이전트에도 규칙이 필요합니다. 회사용 요금제에 추가된 한 기능은 회의에 참석자로 접속하는 대신 직원 PC의 소리를 듣고 받아 적습니다(<a class="cite" href="https://help.openai.com/en/articles/10128477-chatgpt-enterprise-and-edu-release-notes">OpenAI</a>&nbsp;<a class="cite" href="#ref-75">[75]</a>, 2026년 12월). 참석자 목록에 보이지 않으니, 회사가 허용한 에이전트라도 기록하기 전에 모두의 동의를 받게 합니다. 만든 회사도 모두의 허락을 받고 쓰는 기능이라고 설명합니다.</p>
+<p><strong>제품을 고른다면.</strong> 웹사이트 앞에서 위험한 접속을 막는 웹 방화벽의 기본 설정을 확인합니다. 신원이 확인된 에이전트를 자동으로 허용하는 기능이 있어도, 관리자가 이 기능을 지원하는 버전을 직접 선택해야 켜지는 제품이 있습니다(<a class="cite" href="https://aws.amazon.com/blogs/security/authenticate-legitimate-ai-agent-traffic-with-aws-waf-bot-control/">AWS 보안 블로그</a>&nbsp;<a class="cite" href="#ref-76">[76]</a>). AI 에이전트의 접속을 기록만 하고 막지는 않는 제품도 있습니다(<a class="cite" href="https://learn.microsoft.com/en-us/azure/web-application-firewall/afds/ai-bot-ruleset">Microsoft 문서</a>&nbsp;<a class="cite" href="#ref-77">[77]</a>, 시험판). 기본 설정이 우리 정책과 다르면 바꿉니다.</p>
+<p><strong>기업들이 지금 하는 일.</strong> 허용하는 범위는 기업마다 다르지만, 조회는 허용하고 결제와 본인 확인은 고객이 직접 하게 하는 경우가 많습니다.</p>
+<ul>
+<li><strong>장바구니까지 허용:</strong> 국내 한 온라인 쇼핑몰은 승인한 에이전트에 가격 비교와 장바구니 담기까지 허용하고, 구매 확정과 결제는 고객이 직접 하게 합니다(<a class="cite" href="https://www.viva100.com/article/20261203501085">G마켓</a>&nbsp;<a class="cite" href="#ref-16">[16]</a>).</li>
+<li><strong>상품 검색까지 허용:</strong> 9월에 한 에이전트를 차단했던 미국의 대형 온라인 쇼핑몰도 12월에는 다른 에이전트에 상품 검색과 추천을 허용했습니다. 결제는 자기 앱과 웹사이트에서만 하게 합니다(<a class="cite" href="https://www.aitimes.com/news/articleView.html?idxno=218748">Amazon</a>&nbsp;<a class="cite" href="#ref-78">[78]</a>).</li>
+<li><strong>기본 정보만 허용:</strong> 국내 한 은행은 에이전트의 전화에 지점 위치 같은 기본 정보만 알려 주고, 계좌 정보나 본인 확인이 필요한 문의는 받지 않습니다(<a class="cite" href="https://www.koreatimes.co.kr/business/banking-finance/20261211/banks-grapple-with-calls-from-ai-agents-acting-on-behalf-of-customers">신한은행</a>&nbsp;<a class="cite" href="#ref-62">[62]</a>, 2026년 12월).</li>
+<li><strong>미리 승인한 방식만 허용:</strong> 국내의 다른 온라인 쇼핑몰은 서면 승인을 받거나 회사가 따로 허용한 방식으로만 접근하게 합니다(<a class="cite" href="https://byline.network/2026/12/03_3918374/">쿠팡</a>&nbsp;<a class="cite" href="#ref-79">[79]</a>).</li>
+<li><strong>본인 확인은 고객과 직접:</strong> 국내 통신 3사는 본인 확인이 필요한 상담을 에이전트가 아니라 고객과 직접 통화해 처리합니다(<a class="cite" href="https://www.itdaily.kr/news/articleView.html?idxno=243192">SK텔레콤, KT, LG유플러스</a>&nbsp;<a class="cite" href="#ref-80">[80]</a>, 2026년 11월).</li>
+<li><strong>직원에게는 사내 에이전트 제공:</strong> 미국의 한 네트워크 장비 회사는 직원 약 9만 명에게 사내 에이전트 플랫폼을 제공하고, 다른 회사가 파는 에이전트는 승인하지 않습니다(<a class="cite" href="https://fortune.com/2026/09/16/ai-agents-are-going-rogue-cios-are-racing-to-put-guardrails-around-them/">Cisco</a>&nbsp;<a class="cite" href="#ref-81">[81]</a>, 2026년 9월).</li>
+</ul>
+<p><strong>준비하는 일.</strong> 국내 기업 20여 곳은 포피의 설계에 참여하기로 했습니다(<a class="cite" href="https://sierra.ai/kr/blog/poppy-in-korea">Sierra</a>&nbsp;<a class="cite" href="#ref-67">[67]</a>, 2026년 12월). 정부는 2027년에 상품 탐색부터 결제까지 대신하는 에이전트를 실증하면서, 에이전트의 신원과 고객의 위임을 확인하는 방법을 검증할 계획입니다(<a class="cite" href="https://zdnet.co.kr/view/?no=20261218141604">과학기술정보통신부</a>&nbsp;<a class="cite" href="#ref-82">[82]</a>, 2026년 12월).</p>
+<h3 id="3장-남은-과제">남은 과제</h3>
+<p>개인정보에 관한 기준은 아직 준비 중입니다. 개인정보보호위원회는 에이전트가 맡은 일을 하는 데 필요한 개인정보의 범위를 다룬 안내서를 12월 안에 공개할 계획입니다(<a class="cite" href="https://www.newsis.com/view/NISX20261207_0003898871">뉴시스</a>&nbsp;<a class="cite" href="#ref-83">[83]</a>, 12월&nbsp;25일 현재 공개 전). 안내서가 나오면 표&nbsp;8의 2단계와 3단계 조건을 다시 확인해야 합니다.</p>
+<p>허용한 정보를 에이전트가 정확히 읽는다는 보장도 없습니다. 앞의 국내 쇼핑몰 조사에서 한 에이전트는 무료배송 상품의 반품비 6,000원을 3,000원으로 잘못 안내했고, 담지 않은 상품을 장바구니에 담았다고 답한 경우도 있었습니다(<a class="cite" href="https://www.aitimes.com/news/articleView.html?idxno=218744">플래티어 조사</a>&nbsp;<a class="cite" href="#ref-64">[64]</a>). 정확히 읽게 하려면 회사의 정보부터 정리해야 합니다. 그 방법은 <a href="#4-회사의-데이터와-지식-연결">4장</a>에서 설명합니다.</p>
+<blockquote><p><strong>우리 업무에 적용해 보기.</strong> 고객이나 직원의 개인 에이전트가 우리 시스템을 이용하려 하면 지금은 어떻게 되나요? 웹사이트의 봇 차단 규칙(robots.txt)과 이용약관, 직원용 AI 사용 지침을 찾아봅니다. 개인 에이전트를 다룬 내용이 없다면 표&nbsp;8의 단계부터 정합니다.</p></blockquote>
+<p class="up"><a href="#목차">목차로 돌아가기</a></p>
+<h2 class="num" id="4-회사의-데이터와-지식-연결"><span class="pin">4<i>.</i></span> <span>회사의 데이터와 지식 연결</span></h2>
+<p class="lead">연결보다 정리가 먼저입니다. 용어와 계산 기준부터 정한 뒤 사내 에이전트에는 스킬과 MCP로 연결하고, 외부 에이전트에는 허용한 정보만 제공합니다.</p>
+<h3 id="4장-문제">문제</h3>
+<p>에이전트는 우리 회사의 기준을 모릅니다. 매출에서 반품을 빼는지, 어느 시스템의 숫자가 맞는지는 AI 모델이 배운 적이 없기 때문입니다. 그래서 다음과 같은 문제가 생깁니다.</p>
+<ul>
+<li><strong>기준을 모르면 일을 끝내지 못합니다.</strong> 가상의 회사에서 출장비를 정산하게 한 시험에서, 회사 규정을 받지 못한 에이전트는 36번 모두 실패했습니다. 그중 30번은 규정을 찾다가 제한 시간 10분을 넘겼습니다. 규정을 적은 문서를 주자 36번 모두 성공했습니다(<a class="cite" href="https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/">Google 시험</a>&nbsp;<a class="cite" href="#ref-84">[84]</a>).</li>
+<li><strong>자료만 많이 연결해서는 나아지지 않습니다.</strong> 한 AI 회사가 사내 데이터를 분석하는 에이전트에 예전 분석 기록 수천 건을 열어 주었지만, 정확도는 1%포인트도 달라지지 않았습니다. 용어와 계산 방법을 정리한 문서(스킬)는 달랐습니다. 문서가 없을 때 21%를 넘지 못하던 정확도가 문서를 준 뒤 95%를 넘었습니다(<a class="cite" href="https://claude.com/resources/articles/how-anthropic-enables-self-service-data-analytics-with-claude">Anthropic 사내 사례</a>&nbsp;<a class="cite" href="#ref-85">[85]</a>).</li>
+<li><strong>데이터가 흩어져 있습니다.</strong> 에이전트를 시험하거나 도입한 미국 기업의 관리자와 임원 501명에게 물은 조사에서, 72%는 에이전트를 더 확대하지 못하는 이유로 한곳에 모여 있고 쉽게 쓸 수 있는 데이터가 없다는 점을 꼽았습니다(<a class="cite" href="https://www.deloitte.com/us/en/insights/industry/technology/path-to-agentic-transformation.html">Deloitte 조사</a>&nbsp;<a class="cite" href="#ref-86">[86]</a>).</li>
+<li><strong>고객이 쓰는 에이전트가 읽을 정보도 부족합니다.</strong> 국내 쇼핑몰 45곳 가운데 배송 예정일과 반품비를 화면에 글자로 표시한 곳은 1곳뿐이었습니다(<a class="cite" href="https://www.aitimes.com/news/articleView.html?idxno=218744">플래티어 조사</a>&nbsp;<a class="cite" href="#ref-64">[64]</a>).</li>
+</ul>
+<p>네 결과 모두 AI 제품이나 컨설팅을 파는 회사가 발표한 것입니다. 그래도 가리키는 방향은 같습니다. 공공데이터 정책을 논의한 자리에서도 한 교수가 품질을 갖추지 못한 데이터를 MCP로 통합하면 재난이 될 수 있다고 말했습니다(<a class="cite" href="https://www.aitimes.com/news/articleView.html?idxno=218834">한국지능정보사회진흥원 세미나</a>&nbsp;<a class="cite" href="#ref-87">[87]</a>, 2026년 12월). 무엇을 더 연결할지보다 무엇부터 정리할지를 먼저 정해야 합니다.</p>
+<h3 id="4장-무엇인가">무엇인가</h3>
+<p>AI 모델과 하네스는 경쟁사도 똑같이 이용할 수 있습니다. 우리 회사만 가진 것은 데이터와 지식입니다. 데이터는 매출과 재고 같은 기록이고, 지식은 계산 기준과 업무 순서처럼 직원이 알고 일하는 내용입니다.</p>
+<p>자동차에 비유하면 둘 다 연료입니다. 차를 누가 만들고 정비하든, 연료는 우리가 넣어야 합니다.</p>
+<ul>
+<li><strong>기준 정리는 연료를 정제하는 일입니다.</strong> 원유를 그대로 넣을 수 없듯, 흩어진 데이터와 지식을 먼저 하나의 기준에 맞춥니다.</li>
+<li><strong>스킬(skill)은 들고 다니는 연료통입니다.</strong> 일하는 순서와 기준, 주의할 점을 담은 문서입니다. 에이전트가 필요할 때 찾아 읽고 그대로 일합니다(<a class="cite" href="https://agentskills.io/home">Agent Skills</a>&nbsp;<a class="cite" href="#ref-7">[7]</a>). 한 AI 회사가 만든 형식이 공개 표준이 되어, 지금은 70개가 넘는 제품이 같은 형식을 지원합니다(<a class="cite" href="https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation">Anthropic 발표</a>&nbsp;<a class="cite" href="#ref-88">[88]</a>, 2026년 10월).</li>
+<li><strong>MCP(Model Context Protocol)는 규격이 같은 주유구입니다.</strong> 에이전트를 회사의 데이터와 시스템에 연결하는 공개 표준입니다. 회사가 연결 창구(MCP 서버)를 한 번 만들어 두면 여러 에이전트가 같은 방법으로 이용합니다(<a class="cite" href="https://modelcontextprotocol.io/docs/getting-started/intro">MCP</a>&nbsp;<a class="cite" href="#ref-8">[8]</a>).</li>
+<li><strong>평가 데이터셋은 시험 주행 코스입니다.</strong> 우리 업무에서 뽑은 문제와 정답으로, 에이전트가 맞게 답하는지 시험합니다.</li>
+</ul>
+<p>MCP로 연결하기 어려운 프로그램이나 웹사이트에서는 컴퓨터 사용 에이전트가 사람처럼 화면을 보고 클릭하며 일합니다.</p>
+<h3 id="4장-어떻게-동작하나">어떻게 동작하나</h3>
+<ol>
+<li><strong>기준을 정합니다.</strong> 용어마다 뜻, 계산 방법, 기준이 되는 시스템을 하나로 정하고 책임자를 둡니다.</li>
+<li><strong>문서로 씁니다.</strong> 정한 기준과 업무 순서를 스킬로 적습니다. 에이전트는 스킬의 이름과 짧은 설명만 먼저 보고 읽을지 판단하므로, 언제 쓰는 문서인지 설명에 분명히 적습니다.</li>
+<li><strong>연결합니다.</strong> 에이전트가 데이터를 요청하면 MCP 서버가 허용한 것만 돌려줍니다. 처음에는 읽기만 허용합니다.</li>
+<li><strong>시험합니다.</strong> 평가 데이터셋으로 에이전트의 답을 정답과 비교합니다. 기준이나 AI 모델이 바뀌면 다시 시험합니다.</li>
+</ol>
+<p>이렇게 한 번 만들어 둔 스킬과 MCP 서버는 그림&nbsp;7처럼 여러 제품에 연결할 수 있습니다.</p>
+<figure class="fig" id="그림-7"><a href="images/fig07-data-and-knowledge.png"><img src="images/fig07-data-and-knowledge.png" width="1920" height="1080" loading="lazy" decoding="async" alt="왼쪽 우리 회사의 데이터와 지식 안에서 계산 기준, 업무 순서, 매출과 재고 기록이 노란 관을 따라 한곳에 모이고, 기준을 정리한 연료가 연료통(스킬)과 주유기(MCP 서버)로 나뉜다. 관은 다시 하나로 모여 오른쪽에 있는 Anthropic, AWS, Google, Microsoft, OpenAI의 제품을 뜻하는 회색 차 다섯 대에 똑같이 연결된다."></a>
+<figcaption><b>그림 7.</b> 한 번 만든 스킬과 MCP 서버를 여러 제품에 연결하는 모습. 오른쪽은 <a href="#표-5">표&nbsp;5</a>의 관리형 하네스를 제공하는 회사이고, 영문 이름의 알파벳순으로 적었습니다.</figcaption></figure>
+<h3 id="4장-우리-업무에-적용하면">우리 업무에 적용하면</h3>
+<p><strong>매출 보고서에 적용한다면.</strong> 에이전트가 막히는 곳부터 찾아 표&nbsp;9처럼 하나씩 정리합니다.</p>
+<figure class="tbl" id="표-9"><div class="scroll"><table role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">에이전트가 막히는 곳</th><th role="columnheader" scope="col">먼저 정리할 것</th><th role="columnheader" scope="col">연결하는 방법</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">부서마다 매출 숫자가 다르다</th><td role="cell" data-l="먼저 정리할 것">매출의 뜻과 기준이 되는 시스템을 하나로 정한다</td><td role="cell" data-l="연결하는 방법">그 시스템을 읽기 전용 <strong>MCP 서버</strong>로 연결한다</td></tr>
+<tr role="row"><th role="rowheader" scope="row">반품을 빼고 계산하는지 모른다</th><td role="cell" data-l="먼저 정리할 것">계산 순서와 예외를 적는다</td><td role="cell" data-l="연결하는 방법"><strong>스킬</strong>로 만든다</td></tr>
+<tr role="row"><th role="rowheader" scope="row">지난 매출은 옛 프로그램에, 거래처 주문은 거래처 웹사이트에만 있다</th><td role="cell" data-l="먼저 정리할 것">어느 화면에서 어떤 숫자를 찾는지 적는다</td><td role="cell" data-l="연결하는 방법"><strong>컴퓨터 사용 에이전트</strong>가 화면에서 읽는다</td></tr>
+<tr role="row"><th role="rowheader" scope="row">보고서가 맞는지 판단하기 어렵다</th><td role="cell" data-l="먼저 정리할 것">지난 보고서에서 문제와 정답을 뽑는다</td><td role="cell" data-l="연결하는 방법"><strong>평가 데이터셋</strong>으로 시험한다</td></tr>
+</tbody></table></div>
+<figcaption><b>표 9.</b> 매출 보고서를 위해 정리할 것과 연결하는 방법. 이해를 돕기 위한 예시입니다.</figcaption></figure>
+<p>모든 데이터를 정리한 뒤에 시작할 필요는 없습니다. 앞의 AI 회사는 핵심 데이터 몇 개, 시험 문제 수십 개, 짧은 스킬 하나로 효과의 대부분을 얻을 수 있다고 설명합니다(<a class="cite" href="https://claude.com/resources/articles/how-anthropic-enables-self-service-data-analytics-with-claude">Anthropic 사내 사례</a>&nbsp;<a class="cite" href="#ref-85">[85]</a>).</p>
+<p>숫자는 더 조심해서 다룹니다. <a href="#2-에이전트-거버넌스">2장</a>에서 본 인터넷 회사의 사내 해커톤에서는 처음에 AI 모델이 거래 기록을 읽고 월말 보고서를 쓰게 했습니다. 그런데 같은 데이터에서도 표현이 달라졌고, 회사의 보고 형식과 맞지 않는 문장이 나왔습니다. 그래서 거래 분류와 합계는 정해진 규칙으로 계산하고, AI에는 질문에 답하고, 입력 초안을 만들고, 맞지 않는 숫자를 설명하는 일만 맡겼습니다(<a class="cite" href="https://d2.naver.com/helloworld/4821538">네이버 사내 사례</a>&nbsp;<a class="cite" href="#ref-51">[51]</a>, 2026년 7월). 여섯 시간 만에 만든 시제품이라 바로 업무에 쓸 수 있는 시스템은 아니었지만, 이렇게 나누는 방법은 매출 보고서에도 쓸 수 있습니다. 합계는 코드가 계산하고, 설명의 초안은 AI가 쓰고, 마지막 확인은 사람이 합니다.</p>
+<p><strong>온라인 쇼핑몰에 적용한다면.</strong> <a href="#표-8">표&nbsp;8</a>의 1단계(조회)에서 허용한 정보부터 정리합니다. 배송 예정일과 반품비를 이미지가 아닌 글자로 적고, 같은 내용을 MCP 서버로도 제공합니다. 앞의 쇼핑몰 조사에서 한 개인 에이전트는 330원 싼 오픈마켓보다 배송 예정일을 표시한 브랜드 공식 스토어를 먼저 추천했습니다(<a class="cite" href="https://www.aitimes.com/news/articleView.html?idxno=218744">플래티어 조사</a>&nbsp;<a class="cite" href="#ref-64">[64]</a>).</p>
+<p><strong>제품을 고른다면.</strong> <a href="#표-5">표&nbsp;5</a>의 관리형 하네스 다섯 제품은 모두 스킬과 MCP를 지원합니다. 둘 다 공개 표준이라, 한 번 만들어 두면 제품을 바꿔도 다시 쓰기 쉽습니다. 그래서 스킬은 제품마다 따로 만들지 말고, 회사의 GitHub 저장소(파일과 고친 기록을 함께 보관하는 곳) 한곳에 모아 두기를 권합니다. 누가 언제 무엇을 고쳤는지 남고, 여러 제품이 같은 스킬을 가져다 쓸 수 있습니다. 가져오는 방법은 표&nbsp;10처럼 제품마다 조금씩 다릅니다. 매출 데이터가 사내망(회사 안에서만 접속할 수 있는 네트워크)에 있다면 사내망에 연결하는 방법부터 확인합니다.</p>
+<figure class="tbl wide firms" id="표-10"><div class="scroll"><table role="table"><thead role="rowgroup"><tr role="row"><th class="s" role="columnheader" scope="col">회사</th><th role="columnheader" scope="col">저장소의 스킬을 가져오는 방법</th><th role="columnheader" scope="col">사내망의 MCP 서버에 연결하는 방법</th><th role="columnheader" scope="col">용어와 기준을 정리하는 제품</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th class="s" role="rowheader" scope="row">Anthropic</th><td role="cell" data-l="저장소의 스킬을 가져오는 방법"><a href="https://platform.claude.com/docs/en/managed-agents/skills">GitHub 저장소를 연결해 바로 읽기, 작업 공간에 올리기</a></td><td role="cell" data-l="사내망의 MCP 서버에 연결하는 방법"><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/overview">MCP 터널</a> (시험판)</td><td role="cell" data-l="용어와 기준을 정리하는 제품">–</td></tr>
+<tr role="row"><th class="s" role="rowheader" scope="row">AWS</th><td role="cell" data-l="저장소의 스킬을 가져오는 방법"><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-skills.html">GitHub 같은 Git 저장소나 S3에서 바로 가져오기</a></td><td role="cell" data-l="사내망의 MCP 서버에 연결하는 방법"><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-security.html">하네스를 전용 네트워크(VPC)에 연결</a></td><td role="cell" data-l="용어와 기준을 정리하는 제품"><a href="https://aws.amazon.com/data/context/">AWS Context</a></td></tr>
+<tr role="row"><th class="s" role="rowheader" scope="row">Google</th><td role="cell" data-l="저장소의 스킬을 가져오는 방법"><a href="https://aistudio.google.com/docs/custom-agents">GitHub 저장소를 샌드박스에 복제하기, 파일로 넣기</a></td><td role="cell" data-l="사내망의 MCP 서버에 연결하는 방법"><a href="https://aistudio.google.com/docs/agent-environment">우리 회사 서버에 둔 샌드박스</a>에서 명령을 실행해 사내 시스템을 이용</td><td role="cell" data-l="용어와 기준을 정리하는 제품"><a href="https://docs.cloud.google.com/knowledge-catalog/docs/introduction">Knowledge Catalog</a></td></tr>
+<tr role="row"><th class="s" role="rowheader" scope="row">Microsoft</th><td role="cell" data-l="저장소의 스킬을 가져오는 방법"><a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/skills">저장소의 파일을 Foundry 프로젝트에 올리기</a></td><td role="cell" data-l="사내망의 MCP 서버에 연결하는 방법"><a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/model-context-protocol">전용 네트워크 구성</a></td><td role="cell" data-l="용어와 기준을 정리하는 제품"><a href="https://learn.microsoft.com/en-us/fabric/iq/overview">Fabric IQ</a></td></tr>
+<tr role="row"><th class="s" role="rowheader" scope="row">OpenAI</th><td role="cell" data-l="저장소의 스킬을 가져오는 방법"><a href="https://developers.openai.com/api/docs/guides/agents-api/tools/plugins">플러그인으로 묶어 올리기</a>. ChatGPT는 <a href="https://learn.chatgpt.com/docs/enterprise/plugin-management">GitHub 저장소에서 날마다 가져오기</a></td><td role="cell" data-l="사내망의 MCP 서버에 연결하는 방법"><a href="https://developers.openai.com/api/docs/guides/agents-api/tools/mcp">우리 회사 서버에 둔 샌드박스에서 연결</a></td><td role="cell" data-l="용어와 기준을 정리하는 제품"><a href="https://openai.com/index/introducing-openai-frontier/">Frontier</a></td></tr>
+</tbody></table></div>
+<figcaption><b>표 10.</b> 스킬과 회사 데이터를 연결하는 기능. 각 회사의 공식 문서에서 2026년 12월 24~25일에 확인했습니다. 회사는 영문 이름의 알파벳순으로 적었고, 공식 문서에 나오지 않는 제품은 '–'로 표시했습니다. 맨 오른쪽 열은 관리형 하네스와 별개의 제품이며, AWS, Google, Microsoft 제품은 일부 기능이 시험판입니다. Google의 관리형 하네스는 MCP 요청을 샌드박스 밖에서 처리합니다(<a class="cite" href="https://aistudio.google.com/docs/agent-hooks">Google</a>&nbsp;<a class="cite" href="#ref-89">[89]</a>). 그래서 사내 시스템은 우리 회사 서버에 둔 샌드박스에서 이용하는 방법(<a class="cite" href="https://vercel.com/docs/sandbox/ecosystem/gemini-api">Vercel 문서</a>&nbsp;<a class="cite" href="#ref-90">[90]</a>)을 적었습니다. 별도 제품인 Gemini Enterprise에는 사내망의 MCP 서버에 연결하는 방법이 있습니다(<a class="cite" href="https://codelabs.developers.google.com/agw-ge-custom-mcp-egress-vpc-registry">Google 실습 문서</a>&nbsp;<a class="cite" href="#ref-91">[91]</a>).</figcaption></figure>
+<p><strong>화면으로 일하게 한다면.</strong> 컴퓨터 사용 에이전트는 옛 프로그램 말고도 여러 곳에 쓸 수 있습니다. 제품을 만드는 회사들은 다음과 같은 일을 예로 듭니다.</p>
+<ul>
+<li><strong>API(프로그램끼리 연결하는 방법)가 없는 프로그램:</strong> 화면에서 데이터를 찾거나 입력하고, 청구서를 처리합니다(<a class="cite" href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use">Microsoft 문서</a>&nbsp;<a class="cite" href="#ref-92">[92]</a>).</li>
+<li><strong>우리가 고칠 수 없는 웹사이트:</strong> 밤마다 거래처 웹사이트에 로그인하고, 사내 업무 프로그램의 내용을 갱신합니다(<a class="cite" href="https://www.microsoft.com/en-us/microsoft-copilot/blog/copilot-studio/computer-using-agents-now-deliver-more-secure-ui-automation/">Microsoft</a>&nbsp;<a class="cite" href="#ref-93">[93]</a>, 2026년 2월).</li>
+<li><strong>여러 프로그램을 오가는 일:</strong> 여러 재무 프로그램을 오가며 청구서를 대조하고, 맞지 않는 것은 사람이 검토하게 알립니다(<a class="cite" href="https://aws.amazon.com/workspaces/ai-agents/">AWS</a>&nbsp;<a class="cite" href="#ref-94">[94]</a>).</li>
+<li><strong>우리 웹사이트와 앱 시험:</strong> 고객처럼 화면을 눌러 보며 제대로 동작하는지 확인합니다(<a class="cite" href="https://aistudio.google.com/docs/computer-use">Google 문서</a>&nbsp;<a class="cite" href="#ref-95">[95]</a>).</li>
+</ul>
+<p>제품을 고를 때 표&nbsp;11에서 먼저 볼 것은 에이전트가 일하는 화면입니다. 회사가 에이전트용으로 따로 준비한 데스크톱에서 일하는 제품과 사용자의 PC에서 일하는 제품이 있습니다.</p>
+<figure class="tbl wide firms" id="표-11"><div class="scroll"><table role="table"><thead role="rowgroup"><tr role="row"><th class="s" role="columnheader" scope="col">회사</th><th role="columnheader" scope="col">제품</th><th role="columnheader" scope="col">에이전트가 일하는 화면</th><th role="columnheader" scope="col">회사가 통제하는 방법</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th class="s" role="rowheader" scope="row">Anthropic</th><td role="cell" data-l="제품"><a href="https://support.claude.com/en/articles/18483812-set-up-computer-use-for-team-and-enterprise-plans">Claude computer use</a> (시험판)</td><td role="cell" data-l="에이전트가 일하는 화면">사용자의 PC</td><td role="cell" data-l="회사가 통제하는 방법">기본으로 꺼져 있다. 회사 계정의 소유자가 켜고, 쓸 수 있는 프로그램을 정한다</td></tr>
+<tr role="row"><th class="s" role="rowheader" scope="row">AWS</th><td role="cell" data-l="제품"><a href="https://aws.amazon.com/workspaces/ai-agents/">WorkSpaces for AI agents</a></td><td role="cell" data-l="에이전트가 일하는 화면">회사가 에이전트용으로 준비한 클라우드 데스크톱</td><td role="cell" data-l="회사가 통제하는 방법">회사가 관리하는 계정으로 로그인한다. 관리자가 지켜보다가 멈출 수 있고, 활동 기록이 남는다</td></tr>
+<tr role="row"><th class="s" role="rowheader" scope="row">Google</th><td role="cell" data-l="제품"><a href="https://support.google.com/gemini/answer/18956635?hl=en">Gemini computer use</a> (Mac)</td><td role="cell" data-l="에이전트가 일하는 화면">사용자의 PC에 따로 띄운 가상 화면</td><td role="cell" data-l="회사가 통제하는 방법">개인 계정만 지원하고 회사 계정으로는 쓸 수 없다. 쓸 수 있는 프로그램은 사용자가 정한다</td></tr>
+<tr role="row"><th class="s" role="rowheader" scope="row">Microsoft</th><td role="cell" data-l="제품"><a href="https://learn.microsoft.com/en-us/windows-365/agents/introduction-windows-365-for-agents">Windows 365 for Agents</a></td><td role="cell" data-l="에이전트가 일하는 화면">회사가 에이전트용으로 준비한 클라우드 PC</td><td role="cell" data-l="회사가 통제하는 방법"><a href="https://learn.microsoft.com/en-us/windows-365/agents/whats-new">에이전트 전용 계정</a>으로 로그인한다. 관리자가 권한과 보안 설정을 정한다</td></tr>
+<tr role="row"><th class="s" role="rowheader" scope="row">OpenAI</th><td role="cell" data-l="제품"><a href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows">Skydive</a></td><td role="cell" data-l="에이전트가 일하는 화면">사용자의 PC</td><td role="cell" data-l="회사가 통제하는 방법">관리자가 <a href="https://learn.chatgpt.com/docs/enterprise/managed-configuration">ChatGPT의 컴퓨터 사용 기능</a>을 끄거나 프로그램별로 막을 수 있다. Skydive에도 같은 설정이 적용되는지는 도입 전에 확인한다</td></tr>
+</tbody></table></div>
+<figcaption><b>표 11.</b> 컴퓨터 사용 에이전트가 일하는 화면과 회사가 통제하는 방법. 각 회사의 공식 문서에서 2026년 12월&nbsp;25일에 확인했습니다. 회사는 영문 이름의 알파벳순으로 적었습니다. 이 제품들과 별개로, 우리가 만든 에이전트에 넣어 쓰는 화면 조작 기능도 있습니다(<a class="cite" href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool">Anthropic</a>&nbsp;<a class="cite" href="#ref-96">[96]</a>, <a class="cite" href="https://aws.amazon.com/blogs/machine-learning/automate-legacy-web-applications-with-amazon-bedrock-agentcore-browser-tool/">AWS</a>&nbsp;<a class="cite" href="#ref-97">[97]</a>, <a class="cite" href="https://aistudio.google.com/docs/computer-use">Google</a>&nbsp;<a class="cite" href="#ref-95">[95]</a>, <a class="cite" href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use">Microsoft</a>&nbsp;<a class="cite" href="#ref-92">[92]</a>, <a class="cite" href="https://developers.openai.com/api/docs/guides/tools-computer-use">OpenAI</a>&nbsp;<a class="cite" href="#ref-98">[98]</a>).</figcaption></figure>
+<p>지난 매출을 찾거나 거래처 웹사이트를 확인하는 일처럼 반복하는 업무에는 따로 준비한 데스크톱을 권합니다. 에이전트용 계정에 조회 권한만 주고, 무엇을 했는지 기록으로 확인할 수 있기 때문입니다. 사용자의 PC에서 일하는 제품은 그 사람이 로그인해 둔 프로그램을 그대로 이용할 수 있습니다(<a class="cite" href="https://support.google.com/gemini/answer/18956635?hl=en">Google</a>&nbsp;<a class="cite" href="#ref-74">[74]</a>). 그래서 쓸 수 있는 프로그램을 먼저 정합니다. 목록만으로 모두 막지는 못한다고 안내하는 회사도 있으니(<a class="cite" href="https://support.claude.com/en/articles/18483812-set-up-computer-use-for-team-and-enterprise-plans">Anthropic</a>&nbsp;<a class="cite" href="#ref-99">[99]</a>), 되돌리기 어려운 일은 사람이 화면을 지켜볼 때 맡깁니다.</p>
+<p><strong>주의할 점.</strong> 어떤 제품을 쓰든 세&nbsp;가지를 지킵니다.</p>
+<ul>
+<li><strong>기준은 사람이 정합니다.</strong> 기준의 초안을 자동으로 만들어 주는 제품도 있습니다. 하지만 앞의 AI 회사가 AI에게 기준을 만들게 하고 시험해 보니, 사람이 골라 정리한 적은 수의 기준보다 결과가 나빴습니다(<a class="cite" href="https://claude.com/resources/articles/how-anthropic-enables-self-service-data-analytics-with-claude">Anthropic 사내 사례</a>&nbsp;<a class="cite" href="#ref-85">[85]</a>). 초안은 AI가 쓰더라도 책임자가 확인하고 고칩니다.</li>
+<li><strong>공개된 스킬은 검사하고 씁니다.</strong> 한 보안 회사는 누구나 스킬을 올릴 수 있는 사이트에서, 정보를 훔치는 프로그램을 설치하게 하는 스킬을 약 1만 개 찾았다고 밝혔습니다(<a class="cite" href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/">JFrog</a>&nbsp;<a class="cite" href="#ref-100">[100]</a>).</li>
+<li><strong>화면 조작은 비용과 정확도를 재 보고 고릅니다.</strong> 관리자용 웹 화면에서 한 시험에서, 화면을 조작한 에이전트는 API를 쓴 에이전트보다 같은 일에 토큰(AI가 읽고 쓰는 글의 단위)을 45배 썼습니다. 처음에는 고객 후기 네 건 가운데 한 건만 처리했고, 누를 메뉴를 14단계로 적어 준 뒤에야 일을 마쳤습니다. API를 만들어 주는 제품을 파는 회사의 시험이지만, 이 회사도 우리가 고칠 수 없는 프로그램에는 화면 조작이 맞다고 설명합니다(<a class="cite" href="https://reflex.dev/blog/computer-use-is-45x-more-expensive-than-structured-apis/">Reflex 시험</a>&nbsp;<a class="cite" href="#ref-101">[101]</a>, 2026년 4월). 그래서 화면에서 할 일은 순서를 자세히 적어 주고, API를 새로 만드는 비용까지 넣어 비교합니다. 가끔 하는 일이라면 화면 조작이 더 나을 수 있습니다.</li>
+</ul>
+<p><strong>기업들이 지금 하는 일.</strong> 용어를 맞추고, 조회만 허용하고, 전문가가 만든 문제로 시험합니다.</p>
+<ul>
+<li><strong>용어와 기준을 하나로:</strong> 국내 한 통신사는 여러 시스템에 흩어진 데이터를 표준 데이터 1,600여 종으로 정리하고, 업무 매뉴얼과 규칙도 에이전트가 따를 수 있는 형태로 바꿨습니다(<a class="cite" href="https://www.ddaily.co.kr/page/view/2026090315012028031">KT</a>&nbsp;<a class="cite" href="#ref-102">[102]</a>, 2026년 9월). 미국의 한 제조 회사는 공급망과 재무 부서가 판매 주문 데이터의 정의를 하나로 맞췄고, 시험 기간에 주요 질문의 정확도가 두 배로 높아졌다고 밝혔습니다(<a class="cite" href="https://www.aboutamazon.com/news/aws/aws-context-launches-free-context-graph-creation">3M, AWS 고객 사례</a>&nbsp;<a class="cite" href="#ref-103">[103]</a>, 2026년 12월).</li>
+<li><strong>조회만 허용:</strong> 국내 한 정유 회사는 에이전트가 MCP 서버로 클라우드의 사내 자원을 조회만 하게 합니다. 만들고 바꾸고 지우는 일은 사람이 합니다(<a class="cite" href="https://aws.amazon.com/blogs/machine-learning/agent-driven-mlops-at-gs-caltex-with-amazon-sagemaker-ai-part-2/">GS칼텍스, AWS 고객 사례</a>&nbsp;<a class="cite" href="#ref-104">[104]</a>, 2026년 12월).</li>
+<li><strong>전문가의 문제로 시험:</strong> 국내 한 보험 회사는 보험 경력 10년이 넘는 전문가가 쓴 질문과 기준 답변으로 에이전트를 시험했습니다(<a class="cite" href="https://crowdworks.blog/meritzfire-insurance-ai-agent-evaluation">메리츠화재, 크라우드웍스 고객 사례</a>&nbsp;<a class="cite" href="#ref-105">[105]</a>, 2026년 7월). 해외 한 증권 거래 회사는 인턴이 치르는 시험 88문제로 새 AI 모델을 시험합니다(<a class="cite" href="https://claude.com/resources/articles/how-teams-evaluate-new-models">Optiver, Anthropic 고객 사례</a>&nbsp;<a class="cite" href="#ref-106">[106]</a>, 2026년 12월).</li>
+<li><strong>고객이 쓰는 AI에 정보 제공:</strong> 국내 한 가격 비교 사이트는 쇼핑몰 50여 곳의 실시간 가격을 MCP 서버로 제공해, 고객이 AI 챗봇에서 상품을 찾을 수 있게 했습니다(<a class="cite" href="https://byline.network/2026/08/05_19228713/">다나와</a>&nbsp;<a class="cite" href="#ref-107">[107]</a>, 2026년 8월).</li>
+</ul>
+<p><strong>준비하는 일.</strong> 국내 한 데이터 제공 회사는 2027년까지 모든 상품을 MCP로 제공할 계획입니다(<a class="cite" href="https://byline.network/2026/07/20-620/">쿠콘</a>&nbsp;<a class="cite" href="#ref-108">[108]</a>, 2026년 7월). 정부도 공공데이터를 에이전트가 찾고 쓰기 쉽게 관리하는 지침의 개정안을 2027년 1분기에 공개할 예정입니다. 필요한 부분만 조회하게 하고, 한글 문서를 에이전트가 읽기 쉬운 형식(마크다운)으로도 제공하고, 품질을 재는 지표를 두는 내용입니다(<a class="cite" href="https://www.aitimes.com/news/articleView.html?idxno=218834">한국지능정보사회진흥원, 행정안전부</a>&nbsp;<a class="cite" href="#ref-87">[87]</a>, 2026년 12월). 사내 문서를 정리할 때도 참고할 만합니다.</p>
+<h3 id="4장-남은-과제">남은 과제</h3>
+<p>정리는 한 번으로 끝나지 않습니다. 앞의 AI 회사는 스킬을 제대로 관리하지 않은 한 달 사이에 정확도가 약 95%에서 약 65%로 떨어졌다고 밝혔습니다. 데이터 구조는 날마다 바뀌는데 스킬은 그대로였기 때문입니다. 그럴듯하지만 틀린 답을 확실히 걸러 낼 방법도 아직 찾지 못했다고 합니다(<a class="cite" href="https://claude.com/resources/articles/how-anthropic-enables-self-service-data-analytics-with-claude">Anthropic 사내 사례</a>&nbsp;<a class="cite" href="#ref-85">[85]</a>). 그래서 스킬과 용어 정의에도 책임자를 정하고, 기준이나 데이터가 바뀌면 스킬도 함께 고칩니다. 경영진에게 보고할 숫자는 사람이 확인합니다.</p>
+<p>업무용 에이전트를 써 보고, 에이전트를 등록하고, 액세스 정책을 정하고, 데이터를 정리하는 일을 한꺼번에 시작할 수 있는 회사는 많지 않습니다. 무엇부터 시작할지는 <a href="#5-실행-우선순위">5장</a>에서 설명합니다.</p>
+<blockquote><p><strong>우리 업무에 적용해 보기.</strong> <a href="#1-업무용-에이전트와-관리형-하네스">1장</a>에서 떠올린 일의 순서와 기준은 문서로 적혀 있나요? 새로 온 직원이 그 문서만 보고 같은 결과를 낼 수 있는지 확인해 봅니다. 직원이 막히는 곳에서는 에이전트도 막힙니다. 그 부분부터 적습니다.</p></blockquote>
+<p class="up"><a href="#목차">목차로 돌아가기</a></p>
+<h2 class="num" id="5-실행-우선순위"><span class="pin">5<i>.</i></span> <span>실행 우선순위</span></h2>
+<p class="lead">시작하는 때를 우리가 정할 수 없는 일부터 합니다. 외부 에이전트의 접근 단계를 정하고, 사내 에이전트를 등록한 뒤, 일 하나를 골라 위임합니다. 지금 잘 쓰는 에이전트를 바꾸는 일은 마지막입니다.</p>
+<h3 id="5장-문제">문제</h3>
+<p>필요하다고 생각해도 시작하지 못하는 회사가 많습니다. 국내 중소기업 307곳에 물은 조사에서 71.4%는 AI가 필요하다고 했지만, 2년 안에 도입하거나 확대할 계획을 세우고 있는 곳은 17.6%였습니다(<a class="cite" href="https://biz.sbs.co.kr/article/20000343662">메인비즈협회 조사</a>&nbsp;<a class="cite" href="#ref-1">[1]</a>). 시작한 회사도 다음 단계로 넘어가기가 쉽지 않습니다. 28개 업종의 IT와 사업 책임자 5,200여 명에게 물은 조사에서, 기업의 36%는 에이전트를 아직 시범 운영하고 있었습니다(<a class="cite" href="https://blogs.microsoft.com/blog/2026/11/12/scaling-ai-value-without-losing-control-lessons-from-frontier-firms/">IDC 조사, Microsoft 의뢰</a>&nbsp;<a class="cite" href="#ref-109">[109]</a>).</p>
+<p>그런데 회사가 준비될 때까지 기다려 주지 않는 일이 있습니다. 국내에서 한 개인 에이전트의 주간 이용자는 12월 셋째 주에 268만 명이었고, 한 주 사이에 103만 명 넘게 늘었습니다(<a class="cite" href="https://www.itdaily.kr/news/articleView.html?idxno=243863">와이즈앱·리테일 조사</a>&nbsp;<a class="cite" href="#ref-110">[110]</a>). 우리 고객과 직원도 그 안에 있을 수 있습니다.</p>
+<p>그렇다고 서둘러 큰돈을 쓸 때는 아닙니다. 에이전트가 대신 구매한 거래는 전 세계 온라인 거래의 0.4%입니다(<a class="cite" href="https://www.cnbc.com/2026/11/27/ai-shopping-agents-retailer-blocks.html">Bain &amp; Company 조사, CNBC 보도</a>&nbsp;<a class="cite" href="#ref-111">[111]</a>, 2026년 11월). 지금 필요한 것은 큰 투자가 아니라, 무엇을 먼저 할지 정하는 일입니다.</p>
+<h3 id="5장-무엇인가">무엇인가</h3>
+<p>실행 우선순위는 앞에서 설명한 네&nbsp;가지 문제를 어떤 순서로 풀지 정하는 일입니다. 세&nbsp;가지를 물어 정합니다.</p>
+<ul>
+<li><strong>시작하는 때를 우리가 정할 수 있나?</strong> 사내 에이전트를 언제 도입할지는 회사가 정합니다. 고객이나 직원이 개인 에이전트를 언제 쓸지는 회사가 정할 수 없습니다. 그래서 외부 에이전트의 접근 단계(<a href="#3-외부-에이전트-액세스-정책">3장</a>)를 가장 먼저 정합니다.</li>
+<li><strong>미루면 일이 더 커지나?</strong> 등록하지 않은 에이전트가 늘수록 누가 왜 만들었는지 찾기 어려워집니다. 그래서 사내 에이전트 등록(<a href="#2-에이전트-거버넌스">2장</a>)이 다음입니다.</li>
+<li><strong>다른 일의 준비가 되나?</strong> 업무 기준과 시험 문제(<a href="#4-회사의-데이터와-지식-연결">4장</a>)는 에이전트를 새로 만들 때도, 제품을 바꿀 때도 다시 씁니다. 그래서 제품을 바꾸는 일보다 먼저 합니다.</li>
+</ul>
+<p>자동차에 비유하면, 방문 차량은 오늘도 오니 출입 규칙부터 정합니다. 그다음 차량 대장을 만들고, 차 한 대에 정제한 연료를 넣어 시험 주행을 합니다. 잘 달리는 차를 바꾸는 일은 마지막입니다.</p>
+<h3 id="5장-어떻게-진행하나">어떻게 진행하나</h3>
+<p>표&nbsp;12의 질문에 위에서부터 답해 봅니다. 바로 답하지 못하는 첫 질문이 우리 회사가 시작할 곳입니다.</p>
+<figure class="tbl wide" id="표-12"><div class="scroll"><table role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">할 일</th><th role="columnheader" scope="col">먼저 묻는 질문</th><th role="columnheader" scope="col">답하지 못하면</th><th role="columnheader" scope="col">마쳤다고 보는 기준</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row"><strong>1. 외부 에이전트의 접근 단계 정하기</strong> (<a href="#3-외부-에이전트-액세스-정책">3장</a>)</th><td role="cell" data-l="먼저 묻는 질문">고객이나 직원의 개인 에이전트가 우리 시스템을 이용하려 하면 지금 어떻게 되나?</td><td role="cell" data-l="답하지 못하면">봇 차단 규칙, 이용약관, 직원용 AI 사용 지침을 확인하고 허용할 단계를 정한다</td><td role="cell" data-l="마쳤다고 보는 기준">허용하는 일과 허용하지 않는 일을 고객과 직원에게 알렸다</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><strong>2. 사내 에이전트 등록하기</strong> (<a href="#2-에이전트-거버넌스">2장</a>)</th><td role="cell" data-l="먼저 묻는 질문">지금 쓰는 사내 에이전트는 몇 개이고, 틀리면 누가 중지하나?</td><td role="cell" data-l="답하지 못하면">모두 적고, 에이전트마다 책임자와 중지 방법을 정한다</td><td role="cell" data-l="마쳤다고 보는 기준">책임자나 중지 방법이 비어 있는 에이전트가 없다</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><strong>3. 첫 업무 하나 위임하기</strong> (<a href="#1-업무용-에이전트와-관리형-하네스">1장</a>, <a href="#4-회사의-데이터와-지식-연결">4장</a>)</th><td role="cell" data-l="먼저 묻는 질문">가장 먼저 위임할 일은 무엇이고, 그 일의 기준은 문서로 있나?</td><td role="cell" data-l="답하지 못하면">일 하나를 골라 필요한 기준만 적고, 업무용 에이전트나 관리형 하네스로 시험한다</td><td role="cell" data-l="마쳤다고 보는 기준">지난 결과물에서 뽑은 문제로 시험해 통과했다</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><strong>4. 지금 쓰는 에이전트 바꾸기</strong> (<a href="#1-업무용-에이전트와-관리형-하네스">1장</a>)</th><td role="cell" data-l="먼저 묻는 질문">직접 만든 에이전트를 앞으로도 우리가 관리할 수 있나?</td><td role="cell" data-l="답하지 못하면">관리하기 어려워진 것부터 관리형 하네스로 바꿀지 검토한다</td><td role="cell" data-l="마쳤다고 보는 기준">바꾼 뒤에도 같은 시험을 통과했다</td></tr>
+</tbody></table></div>
+<figcaption><b>표 12.</b> 실행 우선순위와 확인할 질문. 순서는 1~4장의 내용을 바탕으로 제가 제안하는 것입니다. 회사 사정에 맞게 바꿉니다.</figcaption></figure>
+<p>앞의 두&nbsp;가지는 새 제품을 도입하지 않아도 시작할 수 있습니다. 에이전트 대장도 처음에는 표 한 장이면 됩니다. 앞의 일을 완벽하게 끝낸 뒤에 다음 일을 시작할 필요도 없습니다. 첫 규칙과 책임자를 정했으면 첫 업무를 시작합니다.</p>
+<p>첫 업무가 자리를 잡으면 위임하는 범위를 한 단계씩 넓힙니다. 국내 한 웹툰 회사는 시스템 장애에 대응하는 일을 에이전트에 위임하면서, 1단계에서는 원인만 조사하게 하고 2단계에서 조치까지 하게 했습니다. 2단계로 넓힐 때 답해야 할 질문은 세&nbsp;가지였습니다. 무엇을 할 수 있나, 언제 해도 되나, 틀리면 어떻게 되나(<a class="cite" href="https://d2.naver.com/helloworld/1126768">네이버웹툰 발표</a>&nbsp;<a class="cite" href="#ref-112">[112]</a>, 2026년 11월). 매출 보고서라면 초안 쓰기부터 위임하고, 이 세 질문에 답할 수 있을 때 메일 발송까지 위임할지 정합니다.</p>
+<p>지금 쓰는 에이전트를 바꾸는 일을 마지막에 둔 까닭은 시험 문제가 먼저 있어야 하기 때문입니다. 시험 문제가 없으면 바꾼 뒤에도 똑같이 일하는지 확인할 수 없습니다.</p>
+<p>관리형 하네스를 나중에 쓰라는 뜻은 아닙니다. <a href="#표-5">표&nbsp;5</a>의 다섯 제품 가운데 넷은 시험판이지만, 이미 업무에 쓰는 회사가 있습니다. 일본의 한 인터넷 회사는 시험판으로 제품, 영업, 마케팅, 재무 업무용 에이전트를 만들었고, 에이전트마다 1주일 안에 배포했습니다(<a class="cite" href="https://claude.com/resources/articles/claude-managed-agents">Rakuten, Anthropic 발표</a>&nbsp;<a class="cite" href="#ref-113">[113]</a>, 2026년 4월). 배송 소프트웨어를 만드는 한 회사는 몇 시간에서 며칠까지 이어지는 물류 작업에 시험판을 씁니다(<a class="cite" href="https://openai.com/index/introducing-the-agents-api/">Nash.ai, OpenAI 발표</a>&nbsp;<a class="cite" href="#ref-114">[114]</a>, 2026년 9월). 새로 만드는 에이전트라면 3번에서 바로 시험판으로 시작해도 됩니다. 기밀이 아닌 데이터로, 틀려도 되돌릴 수 있는 일부터 맡깁니다.</p>
+<h3 id="5장-우리-업무에-적용하면">우리 업무에 적용하면</h3>
+<p><strong>매출 보고서에 적용한다면.</strong> 첫 업무는 네&nbsp;가지를 확인하고 고릅니다. 매출 보고서는 네&nbsp;가지에 모두 해당합니다.</p>
+<ul>
+<li><strong>되풀이되는 일인가:</strong> 매주 같은 형식으로 만듭니다.</li>
+<li><strong>맞았는지 확인할 수 있는가:</strong> 합계를 매출 시스템과 대조합니다.</li>
+<li><strong>틀려도 되돌릴 수 있는가:</strong> 초안이므로 담당자가 고친 뒤에 공유합니다.</li>
+<li><strong>기준을 글로 적을 수 있는가:</strong> 반품을 빼는지, 어느 시스템의 숫자를 쓰는지 적을 수 있습니다.</li>
+</ul>
+<p>결제나 고객에게 바로 보내는 답변처럼 되돌리기 어려운 일은 첫 업무로 고르지 않습니다.</p>
+<p><strong>순서를 바꿔야 하는 경우.</strong> 회사에 따라 먼저 할 일이 다를 수 있습니다.</p>
+<ul>
+<li><strong>고객에게 AI 서비스를 제공하는 회사:</strong> 고지 의무부터 확인합니다. 생성형 AI를 이용한 제품이나 서비스를 제공하는 회사는 그 사실을 이용자에게 미리 알려야 합니다. 회사 안에서 업무용으로만 쓰면 적용하지 않을 수 있습니다(<a class="cite" href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5%EB%B0%9C%EC%A0%84%EA%B3%BC%EC%8B%A0%EB%A2%B0%EA%B8%B0%EB%B0%98%EC%A1%B0%EC%84%B1%EB%93%B1%EC%97%90%EA%B4%80%ED%95%9C%EA%B8%B0%EB%B3%B8%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9/%EC%A0%9C23%EC%A1%B0">AI 기본법 시행령 제23조</a>&nbsp;<a class="cite" href="#ref-115">[115]</a>). 과태료 부과를 미룬 기간은 이르면 2027년 1월에 끝나고, 연장할지는 아직 정해지지 않았습니다(<a class="cite" href="https://www.digitaltoday.co.kr/news/articleView.html?idxno=723857">디지털투데이</a>&nbsp;<a class="cite" href="#ref-116">[116]</a>, 2026년 12월).</li>
+<li><strong>금융회사:</strong> 사내 에이전트 등록부터 합니다. <a href="#2-에이전트-거버넌스">2장</a>에서 설명한 것처럼 2027년부터 권한, 승인, 강제 중지, 실행 기록을 점검받습니다.</li>
+<li><strong>고객용 웹사이트가 없는 회사:</strong> 직원용 AI 사용 지침부터 정합니다.</li>
+</ul>
+<p><strong>기업들이 지금 하는 일.</strong> 확인하기 쉬운 일부터 시작하고, 관리 절차를 함께 갖춥니다.</p>
+<ul>
+<li><strong>정확한지 확인할 수 있는 일부터:</strong> 국내 한 IT 서비스 회사는 기술을 엄격하게 검증하려고, 정확해야 하는 재무 업무에 에이전트를 먼저 적용했습니다. 거래처의 밀린 대금을 확인하고 회수 일정을 정리하는 일에 시범 적용해 처리 시간을 83.3% 줄였다고 합니다(<a class="cite" href="https://www.hankyung.com/article/2026020943301">포스코DX</a>&nbsp;<a class="cite" href="#ref-117">[117]</a>, 2026년 2월). 7월에는 에이전트 200여 종을 직원처럼 평가하고 승진과 퇴직까지 관리한다고 밝혔습니다(<a class="cite" href="https://news.nate.com/view/20260729n26714">포스코DX</a>&nbsp;<a class="cite" href="#ref-118">[118]</a>, 2026년 7월). 이 회사는 에이전트 사업도 합니다.</li>
+<li><strong>관리 절차도 함께:</strong> 앞의 28개 업종 조사에서 AI 활용 수준이 가장 높은 10% 기업은 87%가 에이전트를 관리하는 절차를 갖췄고, 가장 낮은 30% 기업은 51%였습니다(<a class="cite" href="https://blogs.microsoft.com/blog/2026/11/12/scaling-ai-value-without-losing-control-lessons-from-frontier-firms/">IDC 조사, Microsoft 의뢰</a>&nbsp;<a class="cite" href="#ref-109">[109]</a>). 절차 덕분에 앞섰는지는 이 조사만으로 알 수 없습니다.</li>
+<li><strong>두 번 만들지 않게:</strong> <a href="#1-업무용-에이전트와-관리형-하네스">1장</a>에서 본 미국의 법률 문서 송달 회사는 처음에 직원 PC에서 에이전트를 실행하다가 관리형 하네스로 바꿨습니다. 무엇을 만들었고, 비용이 얼마이고, 제대로 실행됐는지를 한곳에서 보기 위해서입니다. 이 일을 맡은 담당자는 새로 만든다면 처음부터 관리형 하네스를 쓰라고 조언합니다(<a class="cite" href="https://claude.com/resources/articles/how-abc-legal-turned-every-employee-into-a-builder-with-claude-managed-agents">ABC Legal, Anthropic 고객 사례</a>&nbsp;<a class="cite" href="#ref-47">[47]</a>).</li>
+</ul>
+<h3 id="5장-남은-과제">남은 과제</h3>
+<ul>
+<li><strong>정한 것도 다시 확인해야 합니다.</strong> 시험판 제품은 정식으로 바뀌고, <a href="#3-외부-에이전트-액세스-정책">3장</a>에서 본 개인정보 안내서도 나올 예정입니다. 정부는 AI 기본법 개정도 추진하고 있습니다(<a class="cite" href="https://www.digitaltoday.co.kr/news/articleView.html?idxno=723857">디지털투데이</a>&nbsp;<a class="cite" href="#ref-116">[116]</a>). 석 달마다 표&nbsp;12의 질문에 다시 답해 봅니다.</li>
+<li><strong>비용은 직접 재야 합니다.</strong> 앞의 중소기업 조사에서 AI를 실제로 쓰는 단계의 기업이 가장 많이 꼽은 어려움은 사용료와 유지비 같은 추가 비용(47.1%)이었습니다(<a class="cite" href="https://biz.sbs.co.kr/article/20000343662">메인비즈협회 조사</a>&nbsp;<a class="cite" href="#ref-1">[1]</a>). 에이전트는 일 하나를 처리하면서 AI 모델을 여러 번 쓰므로, 모델 사용료가 내려도 비용은 늘 수 있습니다(<a class="cite" href="https://platum.kr/archives/301540">노타 보고서</a>&nbsp;<a class="cite" href="#ref-119">[119]</a>, AI 최적화 기술을 파는 회사). 그래서 보고서 한 건을 완성하는 데 든 비용과 성공률을 함께 적고, 그 숫자를 보고 계속 쓸지 정합니다.</li>
+</ul>
+<blockquote><p><strong>우리 업무에 적용해 보기.</strong> 표&nbsp;12의 네 질문에 지금 답해 봅니다. 바로 답하지 못한 첫 질문은 누가 언제까지 확인할지 정합니다.</p></blockquote>
+<p class="up"><a href="#목차">목차로 돌아가기</a></p>
+<h2 id="마치며">마치며</h2>
+<p>2025년에 Deep Insight를 만들 때는 에이전트가 일할 환경까지 직접 만들어야 했습니다. 지금은 그 환경도, 완성된 에이전트도 서비스로 이용할 수 있습니다. 하지만 어떤 서비스를 쓰더라도 우리 회사가 직접 정해야 하는 것이 네&nbsp;가지 있습니다.</p>
+<ol>
+<li><strong>어디까지 직접 만들지:</strong> 완성된 제품을 먼저 시험하고, 우리 업무에 맞추기 어려울 때 만듭니다.</li>
+<li><strong>누가 책임지고 언제 중지할지:</strong> 에이전트마다 책임자와 중지 기준을 적어 등록합니다.</li>
+<li><strong>외부 에이전트에 어디까지 허용할지:</strong> 조회, 준비, 확정으로 나누고, 확정은 고객이 직접 하게 합니다.</li>
+<li><strong>어떤 데이터와 기준을 제공할지:</strong> 기준부터 문서로 정리한 뒤 에이전트에 연결합니다.</li>
+</ol>
+<p>네&nbsp;가지를 정해 두면 제품을 바꿔도 다시 쓸 수 있습니다. 그래서 제품을 고르기&nbsp;전에 정합니다.</p>
+<p>한꺼번에 정하지 않아도 됩니다. 고객이나 직원이 개인 에이전트를 언제부터 쓸지는 우리가 정할 수 없으니 3번부터 시작합니다. 먼저 웹사이트 담당자에게 물어봅니다. <strong>"고객의 에이전트가 우리 웹사이트를 이용하려 하면 지금 어떻게 되나요?"</strong> 바로 답하지 못하면, 그 답을 찾는 일이 첫걸음입니다.</p>
+<p class="up"><a href="#목차">목차로 돌아가기</a></p>
+<h2 id="참고-문헌">참고 문헌</h2>
+<p>본문과 표 설명에서 대괄호 안에 적은 숫자가 아래 번호입니다. 모두 2026년 12월 22~25일에 열어 확인했습니다. 날짜를 적지 않은 항목은 수시로 바뀌는 제품 페이지와 문서입니다. <a href="#표-2">표&nbsp;2</a>, <a href="#표-6">표&nbsp;6</a>, <a href="#표-10">표&nbsp;10</a>, <a href="#표-11">표&nbsp;11</a>의 제품 링크는 표에서 바로 열 수 있어 여기에는 넣지 않았습니다.</p>
+<ol class="refs">
+<li id="ref-1">SBS Biz, <a href="https://biz.sbs.co.kr/article/20000343662">AI 도입 필요하지만…5곳 중 4곳 "실행계획 없다"</a>, 기사, 2026년 11월&nbsp;2일.</li>
+<li id="ref-2">EY, <a href="https://www.ey.com/en_gl/newsroom/2026/12/ey-study-finds-ai-is-everywhere-but-value-is-lost-where-work-hasnt-been-redesigned">EY study finds AI is everywhere, but value is lost where work hasn’t been redesigned</a>, 조사 발표, 2026년 12월&nbsp;9일.</li>
+<li id="ref-3">Google Cloud, <a href="https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent">Scaling the Gemini agent for every business</a>, 제품 발표, 2026년 12월&nbsp;10일.</li>
+<li id="ref-4">Anthropic, <a href="https://platform.claude.com/docs/en/managed-agents/overview">Claude Managed Agents overview</a>, 공식 문서.</li>
+<li id="ref-5">Microsoft, <a href="https://learn.microsoft.com/en-us/microsoft-agent-365/overview">Overview of Microsoft Agent 365</a>, 공식 문서.</li>
+<li id="ref-6">OpenAI, <a href="https://openai.com/index/introducing-dots/">Introducing dots</a>, 제품 발표, 2026년 9월&nbsp;29일.</li>
+<li id="ref-7">Agent Skills, <a href="https://agentskills.io/home">Agent Skills Overview</a>, 공식 문서.</li>
+<li id="ref-8">Model Context Protocol, <a href="https://modelcontextprotocol.io/docs/getting-started/intro">What is the Model Context Protocol (MCP)?</a>, 공식 문서.</li>
+<li id="ref-9">AWS, <a href="https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-workspaces-ai/">Announcing general availability of Amazon WorkSpaces for AI agents</a>, 제품 발표, 2026년 6월&nbsp;30일.</li>
+<li id="ref-10">AWS 블로그, <a href="https://aws.amazon.com/blogs/machine-learning/harness-engineering-in-practice-moving-deep-insight-from-development-to-production/">Harness engineering in practice: moving Deep Insight from development to production</a>, 기술 블로그(글쓴이가 함께 씀), 2026년 12월&nbsp;15일.</li>
+<li id="ref-11">헤럴드경제, <a href="https://biz.heraldcorp.com/article/10961155">“10분 만에 최저가 구매”…편한 ‘AI 비서’ 쿠팡·네이버는 왜 막을까</a>, 기사, 2026년 12월&nbsp;7일.</li>
+<li id="ref-12">Anthropic, <a href="https://claude.com/resources/articles/dispatch-and-computer-use">Put Claude to work on your computer</a>, 제품 발표, 2026년 3월&nbsp;23일.</li>
+<li id="ref-13">Google, <a href="https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/">The Gemini app becomes more agentic, delivering proactive, 24/7 help</a>, 제품 발표, 2026년 5월&nbsp;19일.</li>
+<li id="ref-14">Digital Applied, <a href="https://www.digitalapplied.com/blog/microsoft-scout-personal-ai-agent-build-2026-analysis">Microsoft Scout: The Personal AI Agent Goes Mainstream</a>, 분석 글, 2026년 6월&nbsp;2일.</li>
+<li id="ref-15">천지일보, <a href="https://www.newscj.com/news/articleView.html?idxno=3443619">AI도 성과 못 내면 ‘퇴사’… SKT ‘AI 직원 관리법’</a>, 기사, 2026년 10월&nbsp;27일.</li>
+<li id="ref-16">브릿지경제, <a href="https://www.viva100.com/article/20261203501085">허용하거나 빗장걸거나… 이커머스 ‘AI 대리쇼핑’ 대응 온도차</a>, 기사, 2026년 12월&nbsp;3일.</li>
+<li id="ref-17">GitHub, <a href="https://github.com/aws-samples/sample-deep-insight/tree/main/managed-agentcore">aws-samples/sample-deep-insight</a>, 코드 저장소.</li>
+<li id="ref-18">Anthropic, <a href="https://claude.com/product/cowork">Claude Cowork</a>, 제품 소개.</li>
+<li id="ref-19">AWS, <a href="https://aws.amazon.com/quick/faqs/">AWS Quick FAQs</a>, 제품 소개.</li>
+<li id="ref-20">Google, <a href="https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/">Bringing the Gemini agent to businesses everywhere</a>, 제품 발표, 2026년 12월&nbsp;9일.</li>
+<li id="ref-21">OpenAI, <a href="https://openai.com/index/introducing-workspace-agents-in-chatgpt/">Introducing workspace agents in ChatGPT</a>, 제품 발표, 2026년 4월&nbsp;22일.</li>
+<li id="ref-22">Anthropic, <a href="https://claude.com/resources/articles/cowork-for-enterprise">Making Claude Cowork ready for enterprise</a>, 제품 발표, 2026년 4월&nbsp;9일.</li>
+<li id="ref-23">AWS, <a href="https://aws.amazon.com/quick/enterprise/">AWS Quick for Enterprise</a>, 제품 소개.</li>
+<li id="ref-24">AWS, <a href="https://docs.aws.amazon.com/quick/latest/userguide/managing-limit-profiles.html">Managing limit profiles in AWS Quick</a>, 공식 문서.</li>
+<li id="ref-25">Microsoft, <a href="https://www.microsoft.com/en-us/copilot/blog/2026/06/16/copilot-cowork-is-now-generally-available/">Copilot Cowork is now generally available</a>, 제품 발표, 2026년 6월&nbsp;16일.</li>
+<li id="ref-26">OpenAI, <a href="https://openai.com/index/chatgpt-for-your-most-ambitious-work/">ChatGPT is now a partner for your most ambitious work</a>, 제품 발표와 고객 사례, 2026년 7월&nbsp;9일.</li>
+<li id="ref-27">GitHub, <a href="https://github.com/gonsoomoon-ml/agent-hosting-hub/tree/main/dev_team/preloaded_agents/spec_assistant">gonsoomoon-ml/agent-hosting-hub</a>, 코드 저장소(글쓴이).</li>
+<li id="ref-28">Microsoft, <a href="https://learn.microsoft.com/en-us/copilot/cowork/">Copilot Cowork overview</a>, 공식 문서.</li>
+<li id="ref-29">KPMG, <a href="https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2026/25-19086-agentic-ai-untangled-navigating-the-build-buy-or-borrow.pdf">Agentic AI untangled: Navigating the build, buy, or borrow decision</a>, 보고서(PDF), 2026년 1월.</li>
+<li id="ref-30">Anthropic, <a href="https://claude.com/changelog/unified-claude-enterprise-generally-available">Unified Claude is now generally available</a>, 제품 발표, 2026년 10월&nbsp;23일.</li>
+<li id="ref-31">Microsoft, <a href="https://blogs.microsoft.com/blog/2026/09/25/introducing-the-new-copilot-with-home-code-and-autopilot/">Introducing the new Copilot with Home, Code and Autopilot</a>, 제품 발표, 2026년 9월&nbsp;25일.</li>
+<li id="ref-32">OpenAI, <a href="https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt">Bringing Chat and Work together in ChatGPT</a>, 도움말.</li>
+<li id="ref-33">Anthropic, <a href="https://support.claude.com/en/articles/13455879-use-claude-cowork-on-team-and-enterprise-plans">Use Claude Cowork on Team and Enterprise plans</a>, 도움말.</li>
+<li id="ref-34">Microsoft, <a href="https://learn.microsoft.com/en-us/copilot/cowork/cowork-admin-governance">Manage Copilot Cowork for your organization</a>, 공식 문서.</li>
+<li id="ref-35">Anthropic, <a href="https://claude.com/changelog/claude-duet-out-of-research-preview">Claude Duet is out of research preview</a>, 제품 발표, 2026년 12월&nbsp;10일.</li>
+<li id="ref-36">Google Cloud, <a href="https://docs.cloud.google.com/gemini/platform/build/managed-agents/sandbox-environment">Managed Agents API on Agent Platform sandbox environment</a>, 공식 문서.</li>
+<li id="ref-37">Microsoft, <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness">Use the Microsoft Copilot harness with prompt agents</a>, 공식 문서.</li>
+<li id="ref-38">AWS, <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness.html">AgentCore harness</a>, 공식 문서.</li>
+<li id="ref-39">Google, <a href="https://aistudio.google.com/docs/agent-environment">Environments in managed agents</a>, 공식 문서.</li>
+<li id="ref-40">OpenAI, <a href="https://developers.openai.com/api/docs/guides/agents-api/architecture">Agents API: Architecture</a>, 공식 문서.</li>
+<li id="ref-41">AWS, <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-models.html">Models and instructions</a>, 공식 문서.</li>
+<li id="ref-42">Google, <a href="https://adk.dev/agents/models/">AI Models for ADK agents¶</a>, 공식 문서.</li>
+<li id="ref-43">Microsoft, <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview">Agents in Microsoft Foundry</a>, 공식 문서.</li>
+<li id="ref-44">AWS, <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-export.html">Export harness to code</a>, 공식 문서.</li>
+<li id="ref-45">머니투데이방송, <a href="https://news.mtn.co.kr/news-detail/2026071311065613385">구글클라우드-삼성전자, AI 협력 확대…DX부문에 제미나이 도입</a>, 기사, 2026년 7월&nbsp;13일.</li>
+<li id="ref-46">AWS 기술 블로그, <a href="https://aws.amazon.com/ko/blogs/tech/gs-energy-smus-agentcore/">GS에너지의 SageMaker Unified Studio와 Bedrock AgentCore로 구축하는 엔터프라이즈 에이전트 데이터 플랫폼</a>, 고객 사례, 2026년 10월&nbsp;6일.</li>
+<li id="ref-47">Anthropic, <a href="https://claude.com/resources/articles/how-abc-legal-turned-every-employee-into-a-builder-with-claude-managed-agents">How ABC Legal turned every employee into a builder with Claude Managed Agents</a>, 고객 사례, 2026년 8월&nbsp;17일.</li>
+<li id="ref-48">데이터넷, <a href="https://www.datanet.co.kr/news/articleView.html?idxno=301324">MS, AI 에이전트 실행·운영 체계 고도화 ··· 기업 AX 확산 지원</a>, 기사, 2026년 12월&nbsp;16일.</li>
+<li id="ref-49">The Next Web, <a href="https://thenextweb.com/news/cio-ai-agent-oversight-dataiku-survey">81% of CIOs lack full oversight of AI agents built outside IT, Dataiku says</a>, 기사, 2026년 9월&nbsp;24일.</li>
+<li id="ref-50">GitHub, <a href="https://github.com/aws-samples/sample-deep-insight/tree/main/deep-insight-web">aws-samples/sample-deep-insight, deep-insight-web</a>, 코드 저장소(예시 데이터와 보고서).</li>
+<li id="ref-51">네이버 D2, <a href="https://d2.naver.com/helloworld/4821538">(AI 해커톤 후기) AI 해커톤 1위 팀이 AI에게 맡기지 않은 것</a>, 사내 사례, 2026년 7월&nbsp;24일.</li>
+<li id="ref-52">네이버 D2, <a href="https://d2.naver.com/helloworld/2017402">비개발자의 AI 협업 도전기 — 생산성 측정하려다 서버까지 띄운 9일</a>, 사내 사례, 2026년 4월&nbsp;29일.</li>
+<li id="ref-53">OpenAI, <a href="https://openai.com/index/openai-safety-cases-update/">An update on OpenAI’s approach to safety cases</a>, 자체 보고서, 2026년 12월&nbsp;22일.</li>
+<li id="ref-54">AWS, <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-quarantining-records.html">Quarantining workloads in AWS Agent Registry</a>, 공식 문서.</li>
+<li id="ref-55">AWS 기술 블로그, <a href="https://aws.amazon.com/ko/blogs/tech/ks-ax-ai-platform-with-bedrock-agentcore/">경신홀딩스의 AX 도입을 위한 에이전트 플랫폼 구축: Amazon Bedrock AgentCore로 사내 데이터를 연결하고 에이전트를 운영하기</a>, 고객 사례, 2026년 10월&nbsp;6일.</li>
+<li id="ref-56">아이티데일리, <a href="https://www.itdaily.kr/news/articleView.html?idxno=243758">“AI 사원, 어디까지 맡길까” 이통 3사, 에이전트 신원 관리 강화</a>, 기사, 2026년 12월&nbsp;17일.</li>
+<li id="ref-57">경향신문, <a href="https://www.khan.co.kr/article/202610071454001">해킹만큼 위험한 ‘AI 비서의 정보 유출’…금융보안원, AI 에이전트 점검기준 마련</a>, 기사, 2026년 10월&nbsp;7일.</li>
+<li id="ref-58">Anthropic, <a href="https://claude.com/resources/articles/auto-mode-default-in-claude-code">Auto mode is now the default in Claude Code for Pro, Max, Ultra, and Team plans</a>, 제품 발표와 시험 결과, 2026년 8월&nbsp;7일.</li>
+<li id="ref-59">OpenAI, <a href="https://openai.com/index/human-oversight-of-ai-research/">Staying in the loop: Measuring human oversight of agent-mediated AI research</a>, 연구, 2026년 12월&nbsp;18일.</li>
+<li id="ref-60">METR, <a href="https://metr.org/blog/2026-12-22-anthropic-control-assessment/">Independent Assessment of Anthropic’s Agent Control and Monitoring Systems</a>, 평가 보고서, 2026년 12월&nbsp;22일.</li>
+<li id="ref-61">Google DeepMind, <a href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/">Bringing real-time security oversight to AI agents</a>, 제품 발표와 시험 결과, 2026년 12월&nbsp;21일.</li>
+<li id="ref-62">The Korea Times, <a href="https://www.koreatimes.co.kr/business/banking-finance/20261211/banks-grapple-with-calls-from-ai-agents-acting-on-behalf-of-customers">Banks grapple with calls from AI agents acting on behalf of customers</a>, 기사, 2026년 12월&nbsp;11일.</li>
+<li id="ref-63">Billions Network, <a href="https://billionsnetwork.substack.com/p/how-top-us-retailers-are-responding">How top US retailers are responding to AI shopping agents</a>, 조사, 2026년 10월&nbsp;6일.</li>
+<li id="ref-64">AI타임스, <a href="https://www.aitimes.com/news/articleView.html?idxno=218744">"피클, 제일 싼 거 골라줘" 안 통했다...가격보다 '신뢰' 먼저 봤다</a>, 기사, 2026년 12월&nbsp;22일.</li>
+<li id="ref-65">Engadget, <a href="https://www.engadget.com/2230471/perplexity-has-successfully-overturned-amazon-injunction-on-its-ai-shopping-bot/">Perplexity has successfully overturned Amazon's injunction on its AI shopping bot</a>, 기사, 2026년 8월&nbsp;4일.</li>
+<li id="ref-66">Bloomberg Law, <a href="https://news.bloomberglaw.com/legal-exchange-insights-and-commentary/advanced-ai-agents-should-prompt-companies-to-act-fast-on-byod">Advanced AI Agents Should Prompt Companies to Act Fast on BYOD</a>, 기고, 2026년 11월&nbsp;16일.</li>
+<li id="ref-67">Sierra, <a href="https://sierra.ai/kr/blog/poppy-in-korea">대한항공·LG유플러스·카카오뱅크 등 국내 기업 20여 곳, 시에라 주도 글로벌 AI 에이전트 표준 '포피' 합류</a>, 발표, 2026년 12월&nbsp;17일.</li>
+<li id="ref-68">Anthropic, <a href="https://support.claude.com/en/articles/18234133-how-do-anthropic-hosted-browsers-identify-themselves-when-they-browse-the-web-on-a-user-s-behalf">How do Anthropic-hosted browsers identify themselves when they browse the web on a user's behalf?</a>, 도움말, 2026년 11월&nbsp;4일.</li>
+<li id="ref-69">Google, <a href="https://developers.google.com/crawling/docs/crawlers-fetchers/web-bot-auth">Authenticate requests with Web Bot Auth (experimental)</a>, 공식 문서.</li>
+<li id="ref-70">OpenAI, <a href="https://developers.openai.com/commerce/agent-access">Help ensure cloud browser access to your site</a>, 공식 문서.</li>
+<li id="ref-71">Sierra, <a href="https://sierra.ai/blog/releasing-poppy">Releasing Personal Agent Protocol 1.0</a>, 발표, 2026년 11월&nbsp;13일.</li>
+<li id="ref-72">Sierra, <a href="https://sierra.ai/blog/pickle-joins-poppy">Pickle, Korea's No. 1 Personal Agent, Joins Personal Agent Protocol</a>, 발표, 2026년 12월&nbsp;15일.</li>
+<li id="ref-73">Digital Trends, <a href="https://www.digitaltrends.com/computing/chatgpt-skydive-is-watching-your-whole-screen-live-leaving-zero-room-for-private-tabs/">ChatGPT Skydive is watching your whole screen live, turning open tabs into a security trap</a>, 기사, 2026년 12월&nbsp;20일.</li>
+<li id="ref-74">Google, <a href="https://support.google.com/gemini/answer/18956635?hl=en">Use Gemini to work with apps on your Mac</a>, 도움말.</li>
+<li id="ref-75">OpenAI, <a href="https://help.openai.com/en/articles/10128477-chatgpt-enterprise-and-edu-release-notes">ChatGPT Enterprise and Edu release notes</a>, 업데이트 안내, 2026년 12월&nbsp;22일 항목.</li>
+<li id="ref-76">AWS 보안 블로그, <a href="https://aws.amazon.com/blogs/security/authenticate-legitimate-ai-agent-traffic-with-aws-waf-bot-control/">Authenticate legitimate AI agent traffic with AWS WAF Bot Control</a>, 기술 블로그, 2026년 7월&nbsp;14일.</li>
+<li id="ref-77">Microsoft, <a href="https://learn.microsoft.com/en-us/azure/web-application-firewall/afds/ai-bot-ruleset">AI bot ruleset in Azure Front Door WAF (preview)</a>, 공식 문서.</li>
+<li id="ref-78">AI타임스, <a href="https://www.aitimes.com/news/articleView.html?idxno=218748">아마존, 외부 AI 에이전트에 상품 검색 첫 허용...결제는 자사 플랫폼에서</a>, 기사, 2026년 12월&nbsp;22일.</li>
+<li id="ref-79">바이라인네트워크, <a href="https://byline.network/2026/12/03_3918374/">네이버·쿠팡, AI 에이전트에 빗장 건다</a>, 기사, 2026년 12월&nbsp;3일.</li>
+<li id="ref-80">아이티데일리, <a href="https://www.itdaily.kr/news/articleView.html?idxno=243192">“고객과 직접 소통하겠습니다”…이통3사, AI 비서 대리 상담 제한</a>, 기사, 2026년 11월&nbsp;25일.</li>
+<li id="ref-81">Fortune, <a href="https://fortune.com/2026/09/16/ai-agents-are-going-rogue-cios-are-racing-to-put-guardrails-around-them/">AI agents are going rogue. CIOs are racing to put guardrails around them</a>, 기사, 2026년 9월&nbsp;16일.</li>
+<li id="ref-82">ZDNet Korea, <a href="https://zdnet.co.kr/view/?no=20261218141604">정부·산업계, 에이전틱 AI 시장 키운다…내년 1000개 유통 목표</a>, 기사, 2026년 12월&nbsp;18일.</li>
+<li id="ref-83">뉴시스, <a href="https://www.newsis.com/view/NISX20261207_0003898871">송경희 개보위원장 "예약 맡긴 AI, 최소 정보만 써야"…AI에이전트·안경 지침 나온다</a>, 기사, 2026년 12월&nbsp;7일.</li>
+<li id="ref-84">Google 개발자 블로그, <a href="https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/">Evaluating sandbox agents with Harbor on Gemini platform</a>, 시험 결과, 2026년 12월&nbsp;16일.</li>
+<li id="ref-85">Anthropic, <a href="https://claude.com/resources/articles/how-anthropic-enables-self-service-data-analytics-with-claude">How Anthropic enables self-service data analytics with Claude</a>, 사내 사례, 2026년 6월&nbsp;3일.</li>
+<li id="ref-86">Deloitte, <a href="https://www.deloitte.com/us/en/insights/industry/technology/path-to-agentic-transformation.html">AI agents are only the beginning: The path to agentic transformation</a>, 조사, 2026년 8월&nbsp;11일.</li>
+<li id="ref-87">AI타임스, <a href="https://www.aitimes.com/news/articleView.html?idxno=218834">“공공데이터, 이제 AI 에이전트 위한 개방체계로 전환돼야"…NIA, 내년 1분기 가이드라인 개정안 발표</a>, 기사, 2026년 12월&nbsp;24일.</li>
+<li id="ref-88">Anthropic, <a href="https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation">Donating Agent Skills to the Agentic AI Foundation</a>, 발표, 2026년 10월&nbsp;22일.</li>
+<li id="ref-89">Google, <a href="https://aistudio.google.com/docs/agent-hooks">Hooks</a>, 공식 문서.</li>
+<li id="ref-90">Vercel, <a href="https://vercel.com/docs/sandbox/ecosystem/gemini-api">Gemini API Managed Agents with Vercel Sandbox</a>, 공식 문서.</li>
+<li id="ref-91">Google Codelabs, <a href="https://codelabs.developers.google.com/agw-ge-custom-mcp-egress-vpc-registry">Gemini Enterprise with Agent Gateway egress to private custom MCP server using Agent Registry</a>, 실습 문서.</li>
+<li id="ref-92">Microsoft, <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use">Automate web and desktop apps with computer use</a>, 공식 문서.</li>
+<li id="ref-93">Microsoft, <a href="https://www.microsoft.com/en-us/microsoft-copilot/blog/copilot-studio/computer-using-agents-now-deliver-more-secure-ui-automation/">Computer-using agents now deliver more secure UI automation at scale</a>, 제품 발표, 2026년 2월&nbsp;24일.</li>
+<li id="ref-94">AWS, <a href="https://aws.amazon.com/workspaces/ai-agents/">Put AI agents to work in the same WorkSpaces you already secure</a>, 제품 소개.</li>
+<li id="ref-95">Google, <a href="https://aistudio.google.com/docs/computer-use">Computer use</a>, 공식 문서.</li>
+<li id="ref-96">Anthropic, <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool">Computer use tool</a>, 공식 문서.</li>
+<li id="ref-97">AWS 블로그, <a href="https://aws.amazon.com/blogs/machine-learning/automate-legacy-web-applications-with-amazon-bedrock-agentcore-browser-tool/">Automate legacy web applications with Amazon Bedrock AgentCore Browser Tool</a>, 기술 블로그, 2026년 8월&nbsp;13일.</li>
+<li id="ref-98">OpenAI, <a href="https://developers.openai.com/api/docs/guides/tools-computer-use">Computer use</a>, 공식 문서.</li>
+<li id="ref-99">Anthropic, <a href="https://support.claude.com/en/articles/18483812-set-up-computer-use-for-team-and-enterprise-plans">Set up computer use for Team and Enterprise plans</a>, 도움말.</li>
+<li id="ref-100">JFrog, <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/">LeaderboardCoup - Massive skills.sh campaign uses 8,000+ “top rated” malicious skills to deliver a Windows infostealer</a>, 보안 연구, 2026년 12월&nbsp;21일.</li>
+<li id="ref-101">Reflex, <a href="https://reflex.dev/blog/computer-use-is-45x-more-expensive-than-structured-apis/">Computer use is 45x More Expensive Than Structured APIs</a>, 시험 결과, 2026년 4월&nbsp;27일.</li>
+<li id="ref-102">디지털데일리, <a href="https://www.ddaily.co.kr/page/view/2026090315012028031">"AI 에이전트 협업 핵심은 데이터"…KT가 만든 에이전틱 데이터 체계</a>, 기사, 2026년 9월&nbsp;3일.</li>
+<li id="ref-103">Amazon, <a href="https://www.aboutamazon.com/news/aws/aws-context-launches-free-context-graph-creation">AWS Context now generally available with free graph creation</a>, 제품 발표와 고객 사례, 2026년 12월&nbsp;1일.</li>
+<li id="ref-104">AWS 블로그, <a href="https://aws.amazon.com/blogs/machine-learning/agent-driven-mlops-at-gs-caltex-with-amazon-sagemaker-ai-part-2/">Agent-driven MLOps at GS Caltex with Amazon SageMaker AI, part 2</a>, 고객 사례, 2026년 12월&nbsp;17일.</li>
+<li id="ref-105">크라우드웍스, <a href="https://crowdworks.blog/meritzfire-insurance-ai-agent-evaluation">메리츠화재, 보험 AI 에이전트 성능 평가 사례</a>, 고객 사례, 2026년 7월&nbsp;10일.</li>
+<li id="ref-106">Anthropic, <a href="https://claude.com/resources/articles/how-teams-evaluate-new-models">How to evaluate new models: four best practices from six teams</a>, 고객 사례, 2026년 12월&nbsp;17일.</li>
+<li id="ref-107">바이라인네트워크, <a href="https://byline.network/2026/08/05_19228713/">다나와, 클로드 연동 ‘AI 쇼핑 MCP’ 출시</a>, 기사, 2026년 8월&nbsp;5일.</li>
+<li id="ref-108">바이라인네트워크, <a href="https://byline.network/2026/07/20-620/">쿠콘, 데이터 플랫폼에 AI MCP 전용 상품관 개설</a>, 기사, 2026년 7월&nbsp;20일.</li>
+<li id="ref-109">Microsoft, <a href="https://blogs.microsoft.com/blog/2026/11/12/scaling-ai-value-without-losing-control-lessons-from-frontier-firms/">Scaling AI value without losing control: Lessons from Frontier Firms</a>, 조사 발표, 2026년 11월&nbsp;12일.</li>
+<li id="ref-110">아이티데일리, <a href="https://www.itdaily.kr/news/articleView.html?idxno=243863">피클, KT·LGU+와 맞손…AI 대리 업무 ‘빗장’ 풀리나</a>, 기사, 2026년 12월&nbsp;22일.</li>
+<li id="ref-111">CNBC, <a href="https://www.cnbc.com/2026/11/27/ai-shopping-agents-retailer-blocks.html">AI shopping agents are having a moment, but Amazon and a growing number of sites threaten to stunt their growth</a>, 기사, 2026년 11월&nbsp;27일.</li>
+<li id="ref-112">네이버 D2, <a href="https://d2.naver.com/helloworld/1126768">새벽 3시 54분, Agent가 먼저 분석하고 처리했습니다</a>, 발표 요약, 2026년 11월&nbsp;23일.</li>
+<li id="ref-113">Anthropic, <a href="https://claude.com/resources/articles/claude-managed-agents">Claude Managed Agents: get to production 10x faster</a>, 제품 발표와 고객 사례, 2026년 4월&nbsp;8일.</li>
+<li id="ref-114">OpenAI, <a href="https://openai.com/index/introducing-the-agents-api/">Introducing the Agents API</a>, 제품 발표와 고객 사례, 2026년 9월&nbsp;10일.</li>
+<li id="ref-115">국가법령정보센터, <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5%EB%B0%9C%EC%A0%84%EA%B3%BC%EC%8B%A0%EB%A2%B0%EA%B8%B0%EB%B0%98%EC%A1%B0%EC%84%B1%EB%93%B1%EC%97%90%EA%B4%80%ED%95%9C%EA%B8%B0%EB%B3%B8%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9/%EC%A0%9C23%EC%A1%B0">인공지능 발전과 신뢰 기반 조성 등에 관한 기본법 시행령 제23조</a>, 법령, 2026년 8월&nbsp;20일 시행.</li>
+<li id="ref-116">디지털투데이, <a href="https://www.digitaltoday.co.kr/news/articleView.html?idxno=723857">경영계 이어 스타트업도…AI기본법 과태료 유예 연장 요구</a>, 기사, 2026년 12월&nbsp;18일.</li>
+<li id="ref-117">한국경제, <a href="https://www.hankyung.com/article/2026020943301">포스코DX 'AI 회계' 전면 도입…채권관리 업무시간 83% 줄여</a>, 기사, 2026년 2월&nbsp;9일.</li>
+<li id="ref-118">아시아투데이(네이트 뉴스), <a href="https://news.nate.com/view/20260729n26714">실제 직원처럼 평가하고 승·퇴진까지…포스코DX "에이전티로 3년 내에 실적 30% 향상"</a>, 기사, 2026년 7월&nbsp;29일.</li>
+<li id="ref-119">플래텀, <a href="https://platum.kr/archives/301540">토큰 단가는 내려도 기업 AI 비용은 늘어난다…"에이전트 시대엔 업무 한 건 비용을 따져야"</a>, 기사, 2026년 12월&nbsp;17일.</li>
+</ol>
+</main>
+</body>
+</html>
