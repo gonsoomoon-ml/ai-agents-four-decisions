@@ -4,6 +4,8 @@
 
 **글 읽기: https://gonsoomoon-ml.github.io/ai-agents-four-decisions/**
 
+핵심만 정리한 7분 영상: https://www.youtube.com/watch?v=DxkvGe_e17s
+
 [![글의 첫 화면. 제목 아래에 여러 자동차가 있고, 가운데 판 위에 숫자 1부터 4가 서 있습니다.](images/link-preview.png)](https://gonsoomoon-ml.github.io/ai-agents-four-decisions/)
 
 올해 7개 회사가 내놓은 AI 에이전트 제품은 이 글에 정리한 것만 24개입니다. 제품은 계속 바뀌어도 회사가 정해야 할 것은 네 가지로 모입니다.
